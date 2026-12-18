@@ -1,0 +1,20 @@
+#!/bin/sh
+# BunBunGo launcher — works for project, per-user (~/.local) and system (/usr/share) installs.
+SELF="$0"
+if [ -L "$SELF" ]; then
+    SELF="$(readlink -f "$SELF" 2>/dev/null || echo "$SELF")"
+fi
+HERE="$(CDPATH= cd -- "$(dirname -- "$SELF")" 2>/dev/null && pwd)"
+DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+
+if [ -f "$HERE/bunbungo.py" ]; then
+    APP_DIR="$HERE"
+elif [ -f "$DATA_HOME/bunbungo/bunbungo.py" ]; then
+    APP_DIR="$DATA_HOME/bunbungo"
+elif [ -f "$HOME/.local/share/bunbungo/bunbungo.py" ]; then
+    APP_DIR="$HOME/.local/share/bunbungo"
+else
+    APP_DIR="/usr/share/bunbungo"
+fi
+
+exec python3 "$APP_DIR/bunbungo.py" "$@"

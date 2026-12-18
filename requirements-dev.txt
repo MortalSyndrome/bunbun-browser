@@ -1,0 +1,7 @@
+# Development and CI dependencies for BunBunGo.
+# On a desktop system, installing the distribution's Qt 6 / PyQt6 packages
+# (see README.md) is usually preferable to pip. These pins make headless CI
+# and fresh virtual environments reproducible.
+PyQt6>=6.7
+PyQt6-WebEngine>=6.7
+cryptography>=42

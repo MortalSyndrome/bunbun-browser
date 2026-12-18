@@ -1,0 +1,56 @@
+name: Feature request
+description: Suggest an improvement or a new browser capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you would like, keeping BunBunGo's native UI and low-memory design in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Tabs and windows
+        - Address bar / search
+        - New tab page / quick links
+        - Bookmarks / history
+        - Downloads
+        - Privacy / private windows
+        - Memory saver / performance
+        - Theme / visual design
+        - Internal pages / settings
+        - Packaging / installation
+        - Documentation / translations
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, related issues or examples from other browsers.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and discussions for a similar request.
+          required: true
+        - label: This request fits BunBunGo's local-first, no-telemetry philosophy.
+          required: true

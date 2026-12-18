@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions, ideas and show-and-tell
+    url: https://github.com/MortalSyndrome/bunbun-browser/discussions
+    about: Ask for help, discuss design ideas or share screenshots in GitHub Discussions.
+  - name: Report a security vulnerability
+    url: https://github.com/MortalSyndrome/bunbun-browser/security/advisories/new
+    about: Please report security issues privately, not in public issues.
+  - name: Persian user guide
+    url: https://github.com/MortalSyndrome/bunbun-browser/blob/main/GUIDE.md
+    about: Comprehensive Persian manual covering features, shortcuts, architecture and tutorials.

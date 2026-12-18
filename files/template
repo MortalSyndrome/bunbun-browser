@@ -1,0 +1,26 @@
+# Template file for 'bunbungo-browser'
+pkgname=bunbungo-browser
+version=2.0.0
+revision=1
+depends="python3 python3-PyQt6 python3-PyQt6-WebEngine qt6-webengine python3-cryptography"
+short_desc="Lightweight, native Qt WebEngine web browser"
+maintainer="MortalSyndrome <305672207+MortalSyndrome@users.noreply.github.com>"
+license="MIT"
+homepage="https://github.com/MortalSyndrome/bunbun-browser"
+
+do_extract() {
+	mkdir -p ${wrksrc}
+	cp -r ${FILESDIR}/* ${wrksrc}/
+}
+
+do_install() {
+	vbin bunbungo
+	vmkdir usr/share/bunbungo
+	for f in bunbungo.py bunbungo_import.py bunbungo_theme.py bunbungo_icons.py \
+		bunbungo_store.py bunbungo_downloads.py bunbungo_widgets.py bunbungo_pages.py; do
+		vinstall "$f" 644 usr/share/bunbungo
+	done
+	vcopy assets usr/share/bunbungo/assets
+	vcopy icons usr/share/icons/hicolor
+	vinstall bunbungo.desktop 644 usr/share/applications
+}

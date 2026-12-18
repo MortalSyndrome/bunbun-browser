@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=BunBunGo
+GenericName=Web Browser
+Comment=Lightweight, modern Qt WebEngine web browser
+Exec=bunbungo %U
+Icon=bunbungo
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=bunbungo
+Keywords=web;browser;internet;search;private;
