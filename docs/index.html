@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BunBunGo — مرورگر سبک، بومی و کم‌مصرف لینوکس</title>
+  <meta name="description" content="BunBunGo مرورگر وب آرام، مدرن و کم‌مصرف لینوکس است؛ با پوسته‌ای کاملاً بومی با Qt Widgets و موتور Qt WebEngine. متن‌باز با مجوز MIT، بدون تله‌متری و با نصب کاربری بدون نیاز به root.">
+  <meta name="author" content="MortalSyndrome و مشارکت‌کنندگان BunBunGo">
+  <meta name="keywords" content="BunBunGo, مرورگر لینوکس, مرورگر سبک, PyQt6, Qt WebEngine, Void Linux, xbps, مرورگر متن‌باز, مرورگر کم‌مصرف">
+  <meta name="theme-color" content="#0a0812">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://mortalsyndrome.github.io/bunbun-browser/">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/icon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="BunBunGo">
+  <meta property="og:title" content="BunBunGo — سبک‌بال روی وب">
+  <meta property="og:description" content="مرورگر وب سبک، بومی و کم‌مصرف لینوکس با پوسته‌ای کاملاً دست‌ساز و موتور Qt WebEngine؛ متن‌باز، بدون تله‌متری و آمادهٔ نصب بدون root.">
+  <meta property="og:url" content="https://mortalsyndrome.github.io/bunbun-browser/">
+  <meta property="og:image" content="https://mortalsyndrome.github.io/bunbun-browser/assets/img/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BunBunGo — مرورگر سبک و بومی لینوکس؛ صفحهٔ تب جدید در تم تاریک">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BunBunGo — سبک‌بال روی وب">
+  <meta name="twitter:description" content="مرورگر وب سبک، بومی و کم‌مصرف لینوکس با پوسته‌ای کاملاً دست‌ساز و موتور Qt WebEngine.">
+  <meta name="twitter:image" content="https://mortalsyndrome.github.io/bunbun-browser/assets/img/og-card.jpg">
+
+  <link rel="preload" href="assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <script>
+    (function () {
+      var t = "dark";
+      try {
+        var saved = localStorage.getItem("bunbungo-theme");
+        if (saved === "light" || saved === "dark") t = saved;
+      } catch (e) {}
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BunBunGo",
+    "operatingSystem": "Linux",
+    "applicationCategory": "WebBrowser",
+    "softwareVersion": "2.0.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://mortalsyndrome.github.io/bunbun-browser/",
+    "downloadUrl": "https://github.com/MortalSyndrome/bunbun-browser/releases/tag/v2.0.0",
+    "codeRepository": "https://github.com/MortalSyndrome/bunbun-browser",
+    "inLanguage": "fa-IR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "MortalSyndrome", "url": "https://github.com/MortalSyndrome" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+  <div class="bg-fx" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="BunBunGo — خانه">
+        <img src="assets/img/icon-256.webp" width="42" height="42" alt="">
+        <span class="brand-name">BunBun<span>Go</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="ناوبری اصلی">
+        <a href="#features">ویژگی‌ها</a>
+        <a href="#gallery">نمای برنامه</a>
+        <a href="#download">دانلود</a>
+        <a href="#install">نصب</a>
+        <a href="#faq">پرسش‌ها</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="gh-btn" href="https://github.com/MortalSyndrome/bunbun-browser" target="_blank" rel="noopener" aria-label="مخزن BunBunGo در گیت‌هاب">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span class="gh-label">گیت‌هاب</span>
+          <span class="gh-stars" id="star-count" hidden></span>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="main-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== Hero ===================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy" data-reveal>
+            <div class="hero-badge">
+              <span class="badge-tag">v2.0.0</span>
+              <span>متن‌باز، رایگان و آمادهٔ نصب</span>
+              <span class="badge-dot" aria-hidden="true"></span>
+            </div>
+            <h1>مرورگر سبک و بومی لینوکس،<br><span class="grad">سبک‌بال روی وب.</span></h1>
+            <p class="lead">
+              BunBunGo یک مرورگر وب آرام و کم‌مصرف برای لینوکس است؛ با پوسته‌ای کاملاً دست‌ساز از Qt Widgets و موتور آشنای Qt WebEngine. بدون تله‌متری، بدون حساب کاربری و بدون شلوغی — فقط وب، تمیز و سریع.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="#download">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+                دانلود نسخهٔ ۲٫۰٫۰
+              </a>
+              <a class="btn btn-ghost btn-lg" href="https://github.com/MortalSyndrome/bunbun-browser" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                مشاهده در گیت‌هاب
+              </a>
+            </div>
+            <div class="hero-trust">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.3 2.4 2.4 5-5.2"/></svg>بدون تله‌متری</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.3 2.4 2.4 5-5.2"/></svg>نصب بدون root</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.3 2.4 2.4 5-5.2"/></svg>مجوز MIT</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" data-reveal>
+            <span class="hero-glow" aria-hidden="true"></span>
+            <div class="hero-frame">
+              <span class="hero-frame-inner">
+                <img src="screenshots/newtab-dark.webp" width="1180" height="780" alt="صفحهٔ تب جدید BunBunGo در تم تاریک با پس‌زمینهٔ بنفش و شخصیت خرگوش" fetchpriority="high">
+              </span>
+            </div>
+
+            <div class="float-chip chip-top">
+              <span class="chip-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg>
+              </span>
+              <span>تب خالی = ۰ رندر<small>پوستهٔ بومی Qt Widgets</small></span>
+            </div>
+
+            <div class="float-chip chip-bottom">
+              <span class="chip-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5C13 3.5 7 8.5 7 16v4M4 20l7.5-7.5"/><path d="M9.5 15.5H16M12.5 12.5H18M15.5 9.5H20"/></svg>
+              </span>
+              <span>سبک بر حافظه<small>انجماد تب‌های پس‌زمینه</small></span>
+            </div>
+
+            <div class="hero-mascot" aria-hidden="true">
+              <img src="assets/img/bunny.webp" width="66" height="66" alt="">
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-bar" data-reveal>
+          <div class="stat"><strong>۰</strong><span>تله‌متری و حساب کاربری</span></div>
+          <div class="stat"><strong>۳۷</strong><span>آزمون خودکار سبز</span></div>
+          <div class="stat"><strong>~۶٬۷۰۰</strong><span>خط کد پایتون</span></div>
+          <div class="stat"><strong>2.0.0</strong><span>نسخهٔ پایدار · مجوز MIT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Features ===================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow">چرا BunBunGo؟</span>
+          <h2 class="section-title">آرام، بومی و <span class="grad">مهربان با حافظه</span></h2>
+          <p class="section-sub">هر چیزی که برای وب‌گردی روزمره لازم دارید، بدون شلوغی، سرویس پنهان یا وابستگی سنگین.</p>
+        </div>
+
+        <div class="bento">
+          <article class="feature-card span-7" data-reveal>
+            <span class="f-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M3 9h18M7 6.6h.01M10 6.6h.01M13 6.6h.01"/></svg>
+            </span>
+            <h3>رابط کاربری کاملاً بومی و دست‌ساز</h3>
+            <p>نوار عنوان، تب‌های کشسان، نوار آدرس با پیشنهادها، دیالوگ‌ها، اعلان‌ها و همهٔ آیکون‌ها با Qt Widgets و QPainter ساخته شده‌اند. برای پوستهٔ مرورگر هیچ HTML یا WebViewای در کار نیست؛ حتی آیکون‌ها در مختصات برداری ۲۴×۲۴ و با پشتیبانی HiDPI نقاشی می‌شوند.</p>
+            <div class="f-visual">
+              <div class="mini-browser" aria-hidden="true">
+                <div class="mb-bar">
+                  <span class="mb-dots"><i></i><i></i><i></i></span>
+                  <span class="mb-tab"><i></i>New Tab</span>
+                  <span class="mb-addr">bunbungo://newtab</span>
+                </div>
+                <div class="mb-body">
+                  <span class="mb-avatar"><img src="assets/img/bunny.webp" width="36" height="36" alt=""></span>
+                  <span class="mb-lines"><i></i><i></i><i></i></span>
+                </div>
+                <div class="mb-chips"><span></span><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card span-5" data-reveal>
+            <span class="f-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg>
+            </span>
+            <h3>سبک‌بر حافظه، حتی با تب‌های زیاد</h3>
+            <p>تب خالی یا صفحهٔ داخلی هیچ فرایند رندری نمی‌سازد. تب‌های پس‌زمینه پس از ۲۰ ثانیه منجمد و پس از زمان بیکاری قابل‌تنظیم (پیش‌فرض ۱۲۰ ثانیه) آزاد می‌شوند؛ سقف تعداد رندرر، هیپ V8، پردازش GPU و کش دیسک هم محدود است.</p>
+            <div class="f-visual">
+              <div class="mem-steps" aria-hidden="true">
+                <div class="mem-step"><span class="mem-label"><span class="mem-dot"></span>تب خالی و صفحات بومی</span><span class="mem-tag">0 renderer</span></div>
+                <div class="mem-step"><span class="mem-label"><span class="mem-dot"></span>انجماد تب پس‌زمینه</span><span class="mem-tag">20s</span></div>
+                <div class="mem-step"><span class="mem-label"><span class="mem-dot"></span>آزادسازی تب بیکار</span><span class="mem-tag">120s</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card span-4" data-reveal>
+            <span class="f-icon pink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 9.6 4.1-1.4 7-5.2 7-9.6V6l-7-3Z"/><path d="m9.2 12 2 2 3.6-3.8"/></svg>
+            </span>
+            <h3>حریم خصوصی واقعی</h3>
+            <p>نه حساب کاربری، نه تله‌متری، نه همگام‌سازی و نه به‌روزرسان پس‌زمینه. پنجره‌های خصوصی با پروفایل حافظه‌محور مشترک کار می‌کنند و تاریخچه، نشست، تب‌های بسته‌شده و هندسهٔ پنجره را ذخیره نمی‌کنند.</p>
+          </article>
+
+          <article class="feature-card span-4" data-reveal>
+            <span class="f-icon blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M3 9h18"/><circle cx="12" cy="14.2" r="2.6"/><path d="m13.8 12.4 2.2-2.2"/></svg>
+            </span>
+            <h3>صفحه‌های داخلی بومی</h3>
+            <p>خانه، تاریخچه، نشانک‌ها، دانلودها، تنظیمات و درباره همه با ویجت‌های Qt ساخته شده‌اند؛ آفلاین، فوری و بدون ساخت رندر جدید.</p>
+            <div class="f-visual">
+              <div class="chip-set" aria-hidden="true">
+                <span class="url-chip">bunbungo://newtab</span>
+                <span class="url-chip">bunbungo://history</span>
+                <span class="url-chip">bunbungo://bookmarks</span>
+                <span class="url-chip">bunbungo://downloads</span>
+                <span class="url-chip">bunbungo://settings</span>
+                <span class="url-chip">bunbungo://about</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card span-4" data-reveal>
+            <span class="f-icon amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg>
+            </span>
+            <h3>ابزارهای هر روزه</h3>
+            <p>جستجو در صفحه، بزرگ‌نمایی مستقل هر تب، خروجی PDF، ذخیرهٔ صفحه، نمایش سورس، تمام‌صفحه، بازیابی نشست، بازکردن دوبارهٔ تب بسته‌شده و بارگذاری پیوند از برنامه‌های دیگر.</p>
+            <div class="f-visual">
+              <div class="chip-set" aria-hidden="true">
+                <kbd>Ctrl+F</kbd>
+                <kbd>Ctrl+P</kbd>
+                <kbd>Ctrl+Shift+T</kbd>
+                <kbd>F11</kbd>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card span-4" data-reveal>
+            <span class="f-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg>
+            </span>
+            <h3>واردکردن کوکی از Brave و Chromium</h3>
+            <p>ورود اختیاری، آفلاین و محلی کوکی‌ها از پروفایل <span class="inline-code">Default</span> با رمزگشایی AES نسخه‌های <span class="inline-code">v10</span> و <span class="inline-code">v11</span>؛ بدون هیچ ارتباط شبکه‌ای.</p>
+            <div class="f-visual">
+              <div class="lock-strip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 9.6 4.1-1.4 7-5.2 7-9.6V6l-7-3Z"/><path d="m9.2 12 2 2 3.6-3.8"/></svg>
+                پردازش کاملاً محلی؛ فقط وقتی خودتان فعال کنید
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card span-4" data-reveal>
+            <span class="f-icon pink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3>روشن، تاریک یا خودکار</h3>
+            <p>دو پالت پاستلی و شبانه با تغییر زندهٔ تم، دنبال‌کردن تم سیستم و آیکون‌های شارپ HiDPI. تم را همین حالا از دکمهٔ بالای صفحه امتحان کنید.</p>
+            <div class="f-visual">
+              <div class="theme-swatches" aria-hidden="true">
+                <div class="swatch light"><i></i><i></i><i></i><span>روشن</span></div>
+                <div class="swatch dark"><i></i><i></i><i></i><span>تاریک</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card span-4" data-reveal>
+            <span class="f-icon blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5C13 3.5 7 8.5 7 16v4M4 20l7.5-7.5"/><path d="M9.5 15.5H16M12.5 12.5H18M15.5 9.5H20"/></svg>
+            </span>
+            <h3>میراث Feather ادامه دارد</h3>
+            <p>در نخستین اجرا، پوشهٔ قدیمی <span class="inline-code">~/.config/feather</span> یک‌بار به مسیر جدید کپی می‌شود و پیوندهای <span class="inline-code">feather://</span> و متغیرهای محیطی <span class="inline-code">FEATHER_*</span> همچنان کار می‌کنند.</p>
+            <div class="f-visual">
+              <div class="chip-set" aria-hidden="true">
+                <span class="compat-chip">feather://</span>
+                <span class="compat-chip">FEATHER_*</span>
+                <span class="compat-chip">~/.config/feather</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Gallery ===================== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow">نمای برنامه</span>
+          <h2 class="section-title">یک نگاه به <span class="grad">پوستهٔ بومی</span></h2>
+          <p class="section-sub">تصاویر واقعی از رابط کاربری BunBunGo در اندازهٔ ۱۱۸۰×۷۸۰؛ برای دیدن بزرگ‌تر روی تصویر کلیک کنید.</p>
+        </div>
+
+        <div class="gallery-shell" data-reveal>
+          <div class="gallery-top">
+            <div class="gallery-tabs" role="tablist" aria-label="انتخاب نمای برنامه">
+              <button class="gallery-tab active" type="button" role="tab" aria-selected="true" data-gallery-tab="0">خانه — روشن</button>
+              <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-gallery-tab="1">خانه — تاریک</button>
+              <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-gallery-tab="2">تنظیمات</button>
+              <button class="gallery-tab" type="button" role="tab" aria-selected="false" data-gallery-tab="3">درباره</button>
+            </div>
+            <span class="gallery-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8.5 11h5M11 8.5v5"/></svg>
+              برای بزرگ‌نمایی کلیک کنید
+            </span>
+          </div>
+
+          <div class="gallery-stage" id="gallery-stage" role="button" tabindex="0" aria-label="بزرگ‌نمایی تصویر نمای برنامه">
+            <img id="gallery-image" src="screenshots/newtab-light.webp" width="1180" height="780" alt="صفحهٔ تب جدید BunBunGo در تم روشن">
+          </div>
+
+          <div class="gallery-caption">
+            <strong id="gallery-title">تب جدید — تم روشن</strong>
+            <span id="gallery-desc">صفحهٔ خانهٔ بومی با جستجو، میان‌برهای ویرایش‌پذیر و پس‌زمینهٔ پاستلی.</span>
+          </div>
+
+          <div class="gallery-thumbs" aria-label="تصاویر بندانگشتی">
+            <button class="gallery-thumb active" type="button" data-gallery-thumb="0" aria-pressed="true" aria-label="نمای تب جدید در تم روشن">
+              <img src="screenshots/newtab-light.webp" width="236" height="156" loading="lazy" alt="">
+            </button>
+            <button class="gallery-thumb" type="button" data-gallery-thumb="1" aria-pressed="false" aria-label="نمای تب جدید در تم تاریک">
+              <img src="screenshots/newtab-dark.webp" width="236" height="156" loading="lazy" alt="">
+            </button>
+            <button class="gallery-thumb" type="button" data-gallery-thumb="2" aria-pressed="false" aria-label="نمای صفحهٔ تنظیمات">
+              <img src="screenshots/settings-light.webp" width="236" height="156" loading="lazy" alt="">
+            </button>
+            <button class="gallery-thumb" type="button" data-gallery-thumb="3" aria-pressed="false" aria-label="نمای صفحهٔ درباره">
+              <img src="screenshots/about-light.webp" width="236" height="156" loading="lazy" alt="">
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Download ===================== -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow">دانلود</span>
+          <h2 class="section-title">آمادهٔ پرواز روی <span class="grad">لینوکس شما</span></h2>
+          <p class="section-sub">نسخهٔ ۲٫۰٫۰ را به‌صورت آرشیو سورس کامل یا بستهٔ منبع Void Linux دریافت کنید؛ همهٔ فایل‌ها از انتشار رسمی گیت‌هاب می‌آیند.</p>
+        </div>
+
+        <div class="release-banner" data-reveal>
+          <div class="rb-main">
+            <span class="version-pill">v2.0.0</span>
+            <p>آخرین انتشار پایدار · ۱۸ دسامبر ۲۰۲۶ · مجوز MIT · رایگان</p>
+          </div>
+          <a class="release-link" href="https://github.com/MortalSyndrome/bunbun-browser/releases/tag/v2.0.0" target="_blank" rel="noopener">
+            مشاهدهٔ انتشار در گیت‌هاب
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 7 6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="download-grid">
+          <article class="dl-card featured" data-reveal>
+            <span class="dl-badge">پیشنهادی</span>
+            <div class="dl-head">
+              <span class="f-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+              </span>
+              <div>
+                <h3>سورس کامل BunBunGo</h3>
+                <span>برای همهٔ توزیع‌های لینوکس · حدود ۱٫۸ مگابایت</span>
+              </div>
+            </div>
+            <p class="dl-desc">کد کامل برنامه به‌همراه مستندات، تصاویر، آزمون‌ها، گردش‌کارهای CI و اسکریپت نصب کاربری؛ همه‌چیز برای اجرا یا مطالعهٔ پروژه.</p>
+            <div class="dl-file">bunbungo-browser-2.0.0.tar.gz</div>
+            <a class="btn btn-primary" href="https://github.com/MortalSyndrome/bunbun-browser/releases/download/v2.0.0/bunbungo-browser-2.0.0.tar.gz">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+              دانلود سورس کامل
+            </a>
+          </article>
+
+          <article class="dl-card" data-reveal>
+            <div class="dl-head">
+              <span class="f-icon blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.2 12 3 3 8.2v7.6L12 21l9-5.2V8.2Z"/><path d="m3 8.2 9 5.2 9-5.2M12 13.4V21"/></svg>
+              </span>
+              <div>
+                <h3>بستهٔ Void Linux</h3>
+                <span>قالب xbps-src · حدود ۱٫۳ مگابایت</span>
+              </div>
+            </div>
+            <p class="dl-desc">بستهٔ منبع آماده برای <span class="inline-code">xbps-src</span>؛ آن را در مخزن void-packages استخراج کنید. خروجی ساخت، بستهٔ <span class="inline-code">.xbps</span> مخصوص معماری سیستم شماست.</p>
+            <div class="dl-file">bunbungo-browser-void.tar.gz</div>
+            <a class="btn btn-ghost" href="https://github.com/MortalSyndrome/bunbun-browser/releases/download/v2.0.0/bunbungo-browser-void.tar.gz">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+              دانلود بستهٔ Void
+            </a>
+          </article>
+
+          <article class="dl-card" data-reveal>
+            <div class="dl-head">
+              <span class="f-icon green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 9.6 4.1-1.4 7-5.2 7-9.6V6l-7-3Z"/><path d="m9.2 12 2 2 3.6-3.8"/></svg>
+              </span>
+              <div>
+                <h3>مجموع کنترل‌ها</h3>
+                <span>SHA-256 رسمی انتشار</span>
+              </div>
+            </div>
+            <p class="dl-desc">برای اطمینان از سلامت فایل‌های دانلودشده، مقدار <span class="inline-code">sha256sum</span> هر آرشیو را با این مقادیر مقایسه کنید.</p>
+            <div class="dl-hashes">
+              <div class="dl-hash-row">
+                <span>سورس کامل</span>
+                <code>1485131c57b577eaf8747a6fed2a9612ac943b8448a67ed485f7497f1211c09f</code>
+              </div>
+              <div class="dl-hash-row">
+                <span>بستهٔ Void</span>
+                <code>b3f1c8c8655129f210e1ade86079bb5d3fc6e9f745cd27b38a9449fbda6d87d3</code>
+              </div>
+            </div>
+            <a class="btn btn-ghost" href="https://github.com/MortalSyndrome/bunbun-browser/releases/download/v2.0.0/SHA256SUMS">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+              دانلود SHA256SUMS
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Install ===================== -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="install-shell">
+          <div class="install-info" data-reveal>
+            <span class="eyebrow">نصب و راه‌اندازی</span>
+            <h3>در کمتر از یک دقیقه اجرا کنید</h3>
+            <p>نصب کاربری هیچ دسترسی ریشه‌ای نمی‌خواهد: فایل‌ها در خانهٔ خودتان کپی می‌شوند و برای حذف هم فقط یک اسکریپت اجرا می‌کنید. اگر Void Linux دارید، قالب رسمی xbps هم آماده است.</p>
+            <ol class="steps">
+              <li><span class="step-num">۱</span><span>پیش‌نیازهای Qt WebEngine را از مخزن توزیع نصب کنید.</span></li>
+              <li><span class="step-num">۲</span><span>مخزن را کلون کنید یا آرشیو سورس را از بخش دانلود بگیرید.</span></li>
+              <li><span class="step-num">۳</span><span>اسکریپت نصب کاربری را اجرا کنید یا مستقیم از سورس اجرا بگیرید.</span></li>
+              <li><span class="step-num">۴</span><span>با دستور <span class="inline-code">bunbungo</span> مرورگر را باز کنید؛ تمام!</span></li>
+            </ol>
+            <div class="req-chips" aria-label="پیش‌نیازها">
+              <span class="req-chip"><b>لینوکس</b></span>
+              <span class="req-chip"><b>Python</b> 3.10+</span>
+              <span class="req-chip"><b>PyQt6</b></span>
+              <span class="req-chip"><b>PyQt6-WebEngine</b></span>
+              <span class="req-chip"><b>Qt 6 WebEngine</b></span>
+              <span class="req-chip"><b>cryptography</b> (اختیاری)</span>
+            </div>
+          </div>
+
+          <div class="install-tabs-box" data-reveal>
+            <div class="install-tabs" role="tablist" aria-label="روش‌های نصب">
+              <button class="install-tab active" type="button" role="tab" aria-selected="true" data-install-tab="user">نصب کاربری (بدون root)</button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="void">Void Linux (xbps)</button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="source">اجرا از سورس</button>
+            </div>
+
+            <div class="install-panel active" data-install-panel="user" role="tabpanel">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="code-title"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>ترمینال — نصب در پوشهٔ کاربر</span>
+                  <button class="copy-btn" type="button" aria-label="کپی دستورهای نصب کاربری"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span>کپی</span></button>
+                </div>
+                <pre><code>git clone https://github.com/MortalSyndrome/bunbun-browser.git
+cd bunbun-browser
+./install-user.sh
+bunbungo</code></pre>
+              </div>
+              <p class="install-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg>
+                <span>برنامه در <code>~/.local/share/bunbungo</code>، اجراپذیر در <code>~/.local/bin/bunbungo</code> و آیکون و میان‌بر دسکتاپ نصب می‌شوند. برای حذف بدون پاک‌شدن داده‌ها: <code>./scripts/uninstall-user.sh</code></span>
+              </p>
+            </div>
+
+            <div class="install-panel" data-install-panel="void" role="tabpanel">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="code-title"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>۱ — نصب پیش‌نیازها در Void Linux</span>
+                  <button class="copy-btn" type="button" aria-label="کپی دستورهای پیش‌نیاز Void"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span>کپی</span></button>
+                </div>
+                <pre><code>sudo xbps-install -S python3 python3-PyQt6 python3-PyQt6-WebEngine \
+  qt6-webengine python3-cryptography</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="code-title"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>۲ — ساخت و نصب بستهٔ xbps</span>
+                  <button class="copy-btn" type="button" aria-label="کپی دستورهای ساخت بستهٔ Void"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span>کپی</span></button>
+                </div>
+                <pre><code>tar -xzf bunbungo-browser-void.tar.gz -C ~/void-packages
+cd ~/void-packages
+./xbps-src pkg bunbungo-browser
+sudo xbps-install -y -R hostdir/binpkgs bunbungo-browser</code></pre>
+              </div>
+              <p class="install-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg>
+                <span>آرشیو انتشار خودِ فایل <code>.xbps</code> نیست؛ قالب منبع است و خروجی ساخت در <code>hostdir/binpkgs/</code> برای معماری سیستم شما ساخته می‌شود.</span>
+              </p>
+            </div>
+
+            <div class="install-panel" data-install-panel="source" role="tabpanel">
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="code-title"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>اجرای مستقیم از مخزن</span>
+                  <button class="copy-btn" type="button" aria-label="کپی دستورهای اجرا از سورس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span>کپی</span></button>
+                </div>
+                <pre><code>git clone https://github.com/MortalSyndrome/bunbun-browser.git
+cd bunbun-browser
+python3 files/bunbungo.py</code></pre>
+              </div>
+              <p class="install-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg>
+                <span>اگر PyQt6 را در محیط مجازی نصب می‌کنید: <code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; python3 -m pip install -r requirements-dev.txt</code></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Honest engine ===================== -->
+    <section class="section" id="engine">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow">شفاف و صادقانه</span>
+          <h2 class="section-title">BunBunGo <span class="grad">چه چیزی هست و چه چیزی نیست؟</span></h2>
+          <p class="section-sub">بدون اغراق و بدون ادعای اضافه؛ دقیقاً می‌دانید چه چیزی نصب می‌کنید.</p>
+        </div>
+
+        <div class="honesty-grid">
+          <div class="honesty-card yes" data-reveal>
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.3 2.4 2.4 5-5.2"/></svg>
+              هست
+            </h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>مرورگر بومی لینوکس با پوستهٔ کامل Qt Widgets و موتور Qt WebEngine.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>پروژه‌ای متن‌باز با مجوز MIT، حدود ۶٬۷۰۰ خط پایتون در هشت ماژول و بدون سرویس پنهان.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>ادامهٔ Feather با کپی یک‌بارهٔ تنظیمات قدیمی و پشتیبانی از <span class="inline-code">feather://</span>.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>۳۷ آزمون خودکار و CI سبز روی پایتون ۳٫۱۱ تا ۳٫۱۴، به‌همراه نصب کاربری بدون root.</span></li>
+            </ul>
+          </div>
+
+          <div class="honesty-card no" data-reveal>
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>
+              نیست
+            </h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>فورک کرومیوم یا اپلیکیشن Electron نیست؛ موتور نمایش از Qt WebEngine می‌آید.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>فروشگاه افزونه، حساب کاربری، همگام‌سازی ابری، تله‌متری یا به‌روزرسان پس‌زمینه ندارد.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>به‌روزرسانی امنیتی Chromium را خودش منتشر نمی‌کند؛ این وصله‌ها از بستهٔ سیستمی <span class="inline-code">qt6-webengine</span> می‌آیند.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>رابط کاربری‌اش فعلاً انگلیسی است؛ هرچند صفحات وب و این وب‌سایت و راهنمای فارسی کامل پشتیبانی می‌شوند.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="honesty-note" data-reveal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg>
+          <span><strong>نکتهٔ امنیتی:</strong> چون WebEngine از توزیع شما تأمین می‌شود، وصله‌های امنیتی Chromium هم از همان مسیر می‌آیند. کافی است بستهٔ <span class="inline-code">qt6-webengine</span> را مانند بقیهٔ سیستم به‌روز نگه دارید.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow">پرسش‌های متداول</span>
+          <h2 class="section-title">هر چه لازم است <span class="grad">بدانید</span></h2>
+          <p class="section-sub">پاسخ کوتاه و روشن به پرسش‌هایی که پیش از نصب ممکن است داشته باشید. راهنمای کامل‌تر در <a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/GUIDE.md" target="_blank" rel="noopener">GUIDE.md</a> است.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" data-reveal open>
+            <summary>
+              <span>آیا BunBunGo یک فورک کرومیوم یا اپ Electron است؟</span>
+              <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-body">
+              خیر. BunBunGo یک برنامهٔ مستقل با پایتون و PyQt6 است و پوستهٔ مرورگر را کاملاً بومی با Qt Widgets می‌سازد. صفحات وب توسط Qt WebEngine رندر می‌شوند؛ موتوری که همان Chromium/Blink را از بستهٔ سیستمی توزیع شما فراهم می‌کند. بنابراین نه فورک کرومیوم است و نه اپ Electron.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal>
+            <summary>
+              <span>برای نصب به دسترسی root نیاز دارم؟</span>
+              <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-body">
+              برای نصب کاربری خیر. اسکریپت <code>./install-user.sh</code> برنامه را در <code>~/.local/share/bunbungo</code>، اجراپذیر را در <code>~/.local/bin/bunbungo</code> و آیکون و میان‌بر دسکتاپ را در پوشهٔ کاربری نصب می‌کند. فقط نصب پیش‌نیازهای سیستمی مثل <code>qt6-webengine</code> یا ساخت بستهٔ xbps در Void به دسترسی مدیر سیستم نیاز دارد.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal>
+            <summary>
+              <span>تنظیمات، تاریخچه و داده‌های من کجا ذخیره می‌شوند؟</span>
+              <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-body">
+              تنظیمات و داده‌های مرور در فایل‌های JSON محلی زیر <code>~/.config/bunbungo</code> نگه‌داری می‌شوند. پنجره‌های خصوصی هیچ تاریخچه، نشست، تب بسته‌شده یا هندسهٔ پنجره‌ای ذخیره نمی‌کنند. BunBunGo هیچ سرور، حساب یا همگام‌سازی ابری ندارد.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal>
+            <summary>
+              <span>از Feather استفاده می‌کردم؛ داده‌هایم چه می‌شود؟</span>
+              <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-body">
+              BunBunGo ادامهٔ تغییرنام‌یافتهٔ Feather 2.0 است. در نخستین اجرا، اگر پوشهٔ <code>~/.config/bunbungo</code> وجود نداشته باشد، پوشهٔ قدیمی <code>~/.config/feather</code> یک‌بار برایتان کپی می‌شود. پیوندهای داخلی <code>feather://</code> و متغیرهای محیطی <code>FEATHER_*</code> هم همچنان پشتیبانی می‌شوند.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal>
+            <summary>
+              <span>می‌توانم کوکی‌ها یا داده‌های مرورگر دیگری را منتقل کنم؟</span>
+              <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-body">
+              بله؛ در تنظیمات ← حریم خصوصی و داده‌ها یک واردکنندهٔ اختیاری و کاملاً آفلاین برای کوکی‌های پروفایل <code>Default</code> در Brave و Chromium وجود دارد که از رمزگشایی AES نسخه‌های <code>v10</code>/<code>v11</code> پشتیبانی می‌کند. این کار فقط روی سیستم خودتان انجام می‌شود و هیچ داده‌ای ارسال نمی‌شود. فروشگاه افزونه یا حساب کاربری در BunBunGo وجود ندارد.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal>
+            <summary>
+              <span>به‌روزرسانی‌های امنیتی مرورگر چگونه می‌رسند؟</span>
+              <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-body">
+              موتور نمایش یعنی Qt WebEngine و Chromium از بستهٔ سیستمی <code>qt6-webengine</code> می‌آیند؛ بنابراین وصله‌های امنیتی همراه با به‌روزرسانی همان بسته از سوی توزیع لینوکس شما منتشر می‌شوند. BunBunGo خودش به‌روزرسان پس‌زمینه ندارد.
+            </div>
+          </details>
+
+          <details class="faq-item" data-reveal>
+            <summary>
+              <span>زبان رابط کاربری و نمایش فارسی چگونه است؟</span>
+              <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <div class="faq-body">
+              رابط کاربری فعلی BunBunGo انگلیسی است، اما صفحات وب توسط موتور Chromium با پشتیبانی کامل از فارسی، عربی و چیدمان راست‌به‌چپ نمایش داده می‌شوند. این وب‌سایت، <a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/README.fa.md" target="_blank" rel="noopener">README فارسی</a> و <a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/GUIDE.md" target="_blank" rel="noopener">راهنمای جامع GUIDE.md</a> نیز به فارسی نوشته شده‌اند.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Final CTA ===================== -->
+    <section class="section" style="padding-top: 14px;">
+      <div class="container">
+        <div class="cta-panel" data-reveal>
+          <div class="cta-mascot">
+            <img src="assets/img/bunny.webp" width="66" height="66" alt="شخصیت خرگوش BunBunGo">
+          </div>
+          <h2>سبک‌بال روی وب <span class="grad">پرواز کنید.</span></h2>
+          <p>رایگان، متن‌باز و ساخته‌شده برای لینوکس. امروز BunBunGo 2.0.0 را دانلود کنید یا در گیت‌هاب ستاره بدهید تا دیده‌تر شود.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/MortalSyndrome/bunbun-browser/releases/download/v2.0.0/bunbungo-browser-2.0.0.tar.gz">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+              دانلود BunBunGo 2.0.0
+            </a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/MortalSyndrome/bunbun-browser" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              ستاره در گیت‌هاب
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="BunBunGo — بازگشت به بالا">
+            <img src="assets/img/icon-256.webp" width="42" height="42" alt="">
+            <span class="brand-name">BunBun<span>Go</span></span>
+          </a>
+          <p>مرورگر وب آرام، مدرن و کم‌مصرف برای لینوکس؛ ساخته‌شده با PyQt6 و Qt WebEngine، ادامه‌دهندهٔ راه Feather.</p>
+          <div class="footer-badges">
+            <span class="footer-badge">MIT License</span>
+            <span class="footer-badge">Python 3.10+</span>
+            <span class="footer-badge">Qt 6</span>
+            <span class="footer-badge">Linux</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>پروژه</h4>
+          <ul>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser" target="_blank" rel="noopener">مخزن گیت‌هاب</a></li>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/releases" target="_blank" rel="noopener">انتشارها</a></li>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">مشارکت</a></li>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/SECURITY.md" target="_blank" rel="noopener">گزارش امنیتی</a></li>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/LICENSE" target="_blank" rel="noopener">مجوز MIT</a></li>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/CHANGELOG.md" target="_blank" rel="noopener">تاریخچهٔ تغییرات</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>مستندات</h4>
+          <ul>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/GUIDE.md" target="_blank" rel="noopener">راهنمای جامع فارسی</a></li>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/README.fa.md" target="_blank" rel="noopener">README فارسی</a></li>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">معماری فنی</a></li>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/docs/ASSETS.md" target="_blank" rel="noopener">دارایی‌های بصری</a></li>
+            <li><a href="assets/fonts/OFL.txt" target="_blank" rel="noopener">مجوز فونت وزیرمتن (OFL)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>جامعه</h4>
+          <ul>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/discussions" target="_blank" rel="noopener">گفت‌وگوها (Discussions)</a></li>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/issues/new/choose" target="_blank" rel="noopener">گزارش خطا و پیشنهاد</a></li>
+            <li><a href="https://github.com/MortalSyndrome/bunbun-browser/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">رهنمود رفتار</a></li>
+            <li><a href="#faq">پرسش‌های متداول</a></li>
+            <li><a href="#download">دانلود نسخهٔ ۲٫۰٫۰</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ۲۰۲۶ BunBunGo و مشارکت‌کنندگان · منتشرشده تحت مجوز MIT</span>
+        <span>ساخته‌شده با <span class="heart" aria-hidden="true">♥</span> و PyQt6 برای لینوکس</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== Lightbox ===================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="بستن نمایش تصویر">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <button class="lightbox-nav prev" type="button" aria-label="تصویر قبلی">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <img id="lightbox-img" src="screenshots/newtab-light.webp" alt="">
+    <button class="lightbox-nav next" type="button" aria-label="تصویر بعدی">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -10,8 +10,13 @@ Makefile text eol=lf
 *.json text eol=lf
 *.toml text eol=lf
 *.desktop text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
 *.png binary
 *.jpg binary
 *.jpeg binary
 *.ico binary
 *.gif binary
+*.webp binary
+*.woff2 binary

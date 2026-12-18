@@ -12,6 +12,7 @@
     <img src="https://img.shields.io/badge/platform-Linux-FCC624.svg" alt="Platform: Linux">
   </p>
   <p>
+    <a href="https://mortalsyndrome.github.io/bunbun-browser/">Website</a> ·
     <a href="README.fa.md">فارسی</a> ·
     <a href="GUIDE.md">راهنمای جامع فارسی</a> ·
     <a href="docs/ARCHITECTURE.md">Architecture</a> ·
