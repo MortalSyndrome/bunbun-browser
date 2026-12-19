@@ -1,4 +1,4 @@
-"""BunBunGo theme system: pastel light and midnight dark palettes + QSS."""
+"""BunbunGo theme system: pastel light and midnight dark palettes + QSS."""
 from string import Template
 
 from PyQt6.QtCore import QObject, pyqtSignal

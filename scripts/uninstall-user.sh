@@ -1,5 +1,5 @@
 #!/bin/sh
-# Remove a per-user BunBunGo installation created by ./install-user.sh.
+# Remove a per-user BunbunGo installation created by ./install-user.sh.
 # User settings and browsing data in ~/.config/bunbungo are preserved.
 set -eu
 
@@ -26,8 +26,8 @@ for sizedir in "$ICON_DIR"/*x*/apps; do
     fi
 done
 
-if [ -f "$DESK_DIR/BunBunGo.desktop" ]; then
-    rm -f "$DESK_DIR/BunBunGo.desktop"
+if [ -f "$DESK_DIR/BunbunGo.desktop" ]; then
+    rm -f "$DESK_DIR/BunbunGo.desktop"
 fi
 
 if command -v update-desktop-database >/dev/null 2>&1; then
@@ -37,5 +37,5 @@ if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     gtk-update-icon-cache -f -t -q "$ICON_DIR" >/dev/null 2>&1 || true
 fi
 
-echo "Removed the per-user BunBunGo installation."
+echo "Removed the per-user BunbunGo installation."
 echo "User data in $CONFIG_HOME/bunbungo was preserved."

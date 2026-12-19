@@ -1,4 +1,4 @@
-"""Import logged-in sessions (cookies) from Brave or Chromium into BunBunGo.
+"""Import logged-in sessions (cookies) from Brave or Chromium into BunbunGo.
 
 Runs locally only. Reads your own profile, never touches the network.
 """
@@ -62,7 +62,7 @@ def _decrypt(blob, keys, host):
 
 
 def import_cookies(source, profile, store, session_days=30):
-    """Copy cookies into BunBunGo's cookie store. Returns (imported, skipped)."""
+    """Copy cookies into BunbunGo's cookie store. Returns (imported, skipped)."""
     base, app = SOURCES[source]
     base = os.path.expanduser(base)
     candidates = (f"{base}/{profile}/Network/Cookies", f"{base}/{profile}/Cookies")

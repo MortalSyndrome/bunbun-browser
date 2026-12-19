@@ -14,7 +14,7 @@ body:
     id: solution
     attributes:
       label: Proposed solution
-      description: Describe the behavior you would like, keeping BunBunGo's native UI and low-memory design in mind.
+      description: Describe the behavior you would like, keeping BunbunGo's native UI and low-memory design in mind.
     validations:
       required: true
   - type: textarea
@@ -52,5 +52,5 @@ body:
       options:
         - label: I searched existing issues and discussions for a similar request.
           required: true
-        - label: This request fits BunBunGo's local-first, no-telemetry philosophy.
+        - label: This request fits BunbunGo's local-first, no-telemetry philosophy.
           required: true

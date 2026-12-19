@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BunBunGo 2.0 — a calm, modern, ultra-light browser built on Qt WebEngine.
+"""BunbunGo 2.0 — a calm, modern, ultra-light browser built on Qt WebEngine.
 
 Design goals:
   * Native, pastel, silky-smooth UI (custom-painted icons and widgets, no web UI)
@@ -108,7 +108,7 @@ from bunbungo_widgets import (  # noqa: E402
     BookmarkChip,
     ConfirmDialog,
     DragArea,
-    BunBunGoTabBar,
+    BunbunGoTabBar,
     FindBar,
     IconButton,
     LogoButton,
@@ -121,8 +121,8 @@ from bunbungo_widgets import (  # noqa: E402
     theme,
 )
 
-APP_NAME = "BunBunGo"
-APP_VERSION = "2.0.0"
+APP_NAME = "BunbunGo"
+APP_VERSION = "2.0.1"
 LifecycleState = QWebEnginePage.LifecycleState
 FREEZE_AFTER = 20  # seconds hidden before a tab is frozen
 
@@ -133,7 +133,7 @@ INTERNAL_TITLES = {
     "bookmarks": "Bookmarks",
     "downloads": "Downloads",
     "settings": "Settings",
-    "about": "About BunBunGo",
+    "about": "About BunbunGo",
 }
 INTERNAL_ICONS = {
     "newtab": "bunbungo",
@@ -653,7 +653,7 @@ class BrowserWindow(QMainWindow):
         self._closed = False
 
         self.setWindowFlags(Qt.WindowType.Window | Qt.WindowType.FramelessWindowHint)
-        self.setWindowTitle("BunBunGo Private" if self.is_private else "BunBunGo")
+        self.setWindowTitle("BunbunGo Private" if self.is_private else "BunbunGo")
         self.setWindowIcon(QIcon(asset_path("icon.png")))
         self.setMinimumSize(760, 500)
         self.setAcceptDrops(True)
@@ -726,11 +726,11 @@ class BrowserWindow(QMainWindow):
         tl.setSpacing(2)
 
         self.logo_btn = LogoButton(30, 24)
-        self.logo_btn.setToolTip("BunBunGo menu")
+        self.logo_btn.setToolTip("BunbunGo menu")
         self.logo_btn.clicked.connect(lambda: self.show_main_menu(self.logo_btn))
         tl.addWidget(self.logo_btn, 0, Qt.AlignmentFlag.AlignVCenter)
 
-        self.tabs = BunBunGoTabBar()
+        self.tabs = BunbunGoTabBar()
         self.tabs.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         self.tabs.currentChanged.connect(self._on_current_tab_changed)
         self.tabs.tabCloseRequested.connect(self.close_tab)
@@ -890,8 +890,8 @@ class BrowserWindow(QMainWindow):
         self.act_source = self._make_action("View page source", "Ctrl+U", self.view_source, "window")
         self.act_fullscreen = self._make_action("Full screen", "F11", self.toggle_fullscreen, "maximize")
         self.act_settings = self._make_action("Settings", None, lambda: self.open_internal("settings"), "settings")
-        self.act_about = self._make_action("About BunBunGo", None, lambda: self.open_internal("about"), "heart", "pink")
-        self.act_quit = self._make_action("Quit BunBunGo", "Ctrl+Q", self.quit_app, "close", "red")
+        self.act_about = self._make_action("About BunbunGo", None, lambda: self.open_internal("about"), "heart", "pink")
+        self.act_quit = self._make_action("Quit BunbunGo", "Ctrl+Q", self.quit_app, "close", "red")
         self.act_next_tab = self._make_action("Next tab", ["Ctrl+Tab", "Ctrl+PageDown"], lambda: self.cycle_tab(1))
         self.act_prev_tab = self._make_action("Previous tab", ["Ctrl+Shift+Tab", "Ctrl+PageUp"], lambda: self.cycle_tab(-1))
         self._tab_number_actions = []
@@ -1313,7 +1313,7 @@ class BrowserWindow(QMainWindow):
     # ============================================================== chrome state
     def _update_window_title(self):
         tab = self.current_tab()
-        base = "BunBunGo Private" if self.is_private else "BunBunGo"
+        base = "BunbunGo Private" if self.is_private else "BunbunGo"
         if tab is None or (tab.view is None and tab.internal_name in ("newtab", None)):
             self.setWindowTitle(base)
             return
@@ -1449,9 +1449,9 @@ class BrowserWindow(QMainWindow):
         elif mode == "insecure":
             self.toast("Not secure — this page uses plain HTTP")
         elif mode == "internal":
-            self.toast("BunBunGo page — stored on this device")
+            self.toast("BunbunGo page — stored on this device")
         elif mode == "newtab":
-            self.toast("BunBunGo — hop lightly across the web")
+            self.toast("BunbunGo — hop lightly across the web")
         else:
             self.toast(url or "Page info")
 
@@ -1773,7 +1773,7 @@ class BrowserWindow(QMainWindow):
     def save_pdf(self):
         tab = self.current_tab()
         if tab is None or tab.view is None:
-            self.toast("Not available on BunBunGo pages")
+            self.toast("Not available on BunbunGo pages")
             return
         downloads = os.path.abspath(os.path.expanduser(self.store.get("download_dir") or "~/Downloads"))
         try:
@@ -1813,14 +1813,14 @@ class BrowserWindow(QMainWindow):
     def save_page(self):
         tab = self.current_tab()
         if tab is None or tab.view is None:
-            self.toast("Not available on BunBunGo pages")
+            self.toast("Not available on BunbunGo pages")
             return
         tab.view.page().triggerAction(QWebEnginePage.WebAction.SavePage)
 
     def view_source(self):
         tab = self.current_tab()
         if tab is None or tab.view is None:
-            self.toast("Not available on BunBunGo pages")
+            self.toast("Not available on BunbunGo pages")
             return
         tab.view.page().triggerAction(QWebEnginePage.WebAction.ViewSource)
 
@@ -2146,7 +2146,7 @@ def resolve_payload_urls(context, payload):
 
 
 def handle_payload(context, payload):
-    """Handle a request forwarded from a second BunBunGo process."""
+    """Handle a request forwarded from a second BunbunGo process."""
     opts, urls = resolve_payload_urls(context, payload)
     if opts.get("private"):
         context.open_private_window(urls)

@@ -1,4 +1,4 @@
-"""Download handling for BunBunGo."""
+"""Download handling for BunbunGo."""
 import os
 import time
 

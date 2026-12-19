@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=BunBunGo
+Name=BunbunGo
 GenericName=Web Browser
 Comment=Lightweight, modern Qt WebEngine web browser
 Exec=bunbungo %U

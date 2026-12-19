@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mortalsyndrome.github.io/bunbun-browser/sitemap.xml
+Sitemap: https://mortalsyndrome.github.io/bunbungo-browser/sitemap.xml

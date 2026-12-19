@@ -1,4 +1,4 @@
-"""Custom widgets for BunBunGo's modern UI."""
+"""Custom widgets for BunbunGo's modern UI."""
 import math
 
 from PyQt6.QtCore import (
@@ -230,7 +230,7 @@ class IconButton(QAbstractButton):
 
 
 class LogoButton(QAbstractButton):
-    """The BunBunGo bunny icon in the tab strip."""
+    """The BunbunGo bunny icon in the tab strip."""
 
     def __init__(self, size=28, icon_size=22, parent=None):
         super().__init__(parent)
@@ -514,7 +514,7 @@ class BookmarkChip(QAbstractButton):
 
 
 # -------------------------------------------------------------------- tab bar
-class BunBunGoTabBar(QTabBar):
+class BunbunGoTabBar(QTabBar):
     tabContextMenu = pyqtSignal(int, QPoint)
     newTabRequested = pyqtSignal()
     stepRequested = pyqtSignal(int)
@@ -1172,7 +1172,7 @@ class AddressBar(QFrame):
         if not url or (isinstance(url, QUrl) and url.toString() == "bunbungo://newtab"):
             self._security_mode = "newtab"
             self.security.set_icon_name("bunbungo", color_role="accent")
-            self.security.setToolTip("BunBunGo — new tab")
+            self.security.setToolTip("BunbunGo — new tab")
         elif scheme == "https":
             self._security_mode = "secure"
             self.security.set_icon_name("lock", color_role="green")
@@ -1184,7 +1184,7 @@ class AddressBar(QFrame):
         elif scheme == "bunbungo":
             self._security_mode = "internal"
             self.security.set_icon_name("bunbungo", color_role="accent")
-            self.security.setToolTip("BunBunGo page")
+            self.security.setToolTip("BunbunGo page")
         else:
             self._security_mode = "other"
             self.security.set_icon_name("globe", color_role="muted")

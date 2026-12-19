@@ -1,10 +1,10 @@
 <div dir="rtl">
 
-# BunBunGo 2.0 🐰
+# BunbunGo 2.0.1 🐰
 
 مرورگر سبک، مدرن و بومی برای لینوکس بر پایهٔ PyQt6 / Qt WebEngine — با رابط کاربری کاملاً دست‌ساز (بدون HTML/وب برای رابط)، حالت روشن و تاریک، حالت خصوصی، مدیریت حافظه و صفحات داخلی بومی.
 
-**وب‌سایت:** [وب‌سایت رسمی BunBunGo](https://mortalsyndrome.github.io/bunbun-browser/) · **راهنمای جامع فارسی:** [GUIDE.md](GUIDE.md) · **معماری:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · **English:** [README.md](README.md)
+**وب‌سایت:** [وب‌سایت رسمی BunbunGo](https://mortalsyndrome.github.io/bunbungo-browser/) · **راهنمای جامع فارسی:** [GUIDE.md](GUIDE.md) · **معماری:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · **English:** [README.md](README.md)
 
 ## ویژگی‌ها
 

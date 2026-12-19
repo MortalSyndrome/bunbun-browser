@@ -1,12 +1,12 @@
-# BunBunGo architecture
+# BunbunGo architecture
 
-This document explains how BunBunGo 2.0 is put together. It is the technical
+This document explains how BunbunGo 2.0 is put together. It is the technical
 companion to the English [README](../README.md) and the Persian user manual
 [GUIDE.md](../GUIDE.md).
 
 ## Design goals
 
-BunBunGo targets low-memory Linux systems (for example a 4 GB RAM machine with
+BunbunGo targets low-memory Linux systems (for example a 4 GB RAM machine with
 an aggressive OOM killer) without giving up a polished, modern browser shell.
 
 1. **Native chrome, not a web app.** Every visible control except the web page
@@ -79,7 +79,7 @@ an aggressive OOM killer) without giving up a polished, modern browser shell.
   Edges have a 6 px resize hit area; the 40 px title bar drags the window and
   double-click toggles maximize.
 - **Title bar and tabs.** A 40 px title bar contains the logo/menu button,
-  `BunBunGoTabBar` (a `QTabBar` subclass), a `+` button, the private-mode
+  `BunbunGoTabBar` (a `QTabBar` subclass), a `+` button, the private-mode
   badge and window controls. Tabs are movable, close on middle click, cycle on
   wheel scroll and shrink from 220 px down to 76 px based on available width.
   Close buttons hide below 100 px tab width; scroll buttons appear when tabs
@@ -238,7 +238,7 @@ the same derivation. Decryption is AES-128-CBC with the 16-space IV and
 PKCS#7 padding. Newer Chromium prefixes the plaintext with
 `SHA-256(host_key)`, which is stripped. Partitioned cookies, expired cookies
 and undecryptable values are skipped; session cookies receive a 30-day
-expiry. Accepted cookies are inserted into BunBunGo's default cookie store via
+expiry. Accepted cookies are inserted into BunbunGo's default cookie store via
 `store.setCookie(cookie, origin)`. Everything happens locally; no network is
 used.
 

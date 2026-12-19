@@ -12,7 +12,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "files"))
 
-# Isolate every Qt/WebEngine and BunBunGo path before importing the app.
+# Isolate every Qt/WebEngine and BunbunGo path before importing the app.
 _TMP = tempfile.mkdtemp(prefix="bunbungo-ui-", dir="/tmp")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 os.environ["BUNBUNGO_NO_SANDBOX"] = "1"
@@ -73,8 +73,8 @@ class CliTests(unittest.TestCase):
         self.assertTrue(opts["help"])
 
     def test_metadata_and_instance_key(self):
-        self.assertEqual(APP_NAME, "BunBunGo")
-        self.assertEqual(APP_VERSION, "2.0.0")
+        self.assertEqual(APP_NAME, "BunbunGo")
+        self.assertEqual(APP_VERSION, "2.0.1")
         store = Store(os.path.join(_TMP, "instance-key"))
         key = instance_key(store)
         self.assertTrue(key.startswith("bunbungo-browser-"))
@@ -127,7 +127,7 @@ class UiSmokeTests(unittest.TestCase):
     def test_home_tab_is_native_and_internal_navigation(self):
         win = self._window()
         self.assertEqual(len(win.tab_widgets), 1)
-        self.assertEqual(win.windowTitle(), "BunBunGo")
+        self.assertEqual(win.windowTitle(), "BunbunGo")
         tab = win.current_tab()
         self.assertEqual(tab.url.toString(), "bunbungo://newtab")
         self.assertIsNone(tab.view)
@@ -138,7 +138,7 @@ class UiSmokeTests(unittest.TestCase):
         self.assertEqual(tab.url.toString(), "bunbungo://settings")
         self.assertIsNone(tab.view)
         self.assertEqual(tab.internal_name, "settings")
-        self.assertEqual(win.windowTitle(), "Settings \u2014 BunBunGo")
+        self.assertEqual(win.windowTitle(), "Settings \u2014 BunbunGo")
 
         tab.navigate(QUrl("bunbungo://about"))
         pump(300)
@@ -168,10 +168,10 @@ class UiSmokeTests(unittest.TestCase):
                 before = f.read()
         win = self._window(private=True)
         self.assertTrue(win.is_private)
-        self.assertEqual(win.windowTitle(), "BunBunGo Private")
+        self.assertEqual(win.windowTitle(), "BunbunGo Private")
         win.current_tab().navigate(QUrl("bunbungo://settings"))
         pump(250)
-        self.assertEqual(win.windowTitle(), "Settings \u2014 BunBunGo Private")
+        self.assertEqual(win.windowTitle(), "Settings \u2014 BunbunGo Private")
         win.close()
         pump(200)
         after = None

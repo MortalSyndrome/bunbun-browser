@@ -1,11 +1,11 @@
 #!/bin/sh
-# Install BunBunGo in the current user's home directory — no root / sudo required.
+# Install BunbunGo in the current user's home directory — no root / sudo required.
 # Files go to ~/.local/share/bunbungo, launcher to ~/.local/bin/bunbungo,
 # desktop entry to ~/.local/share/applications and icons to ~/.local/share/icons/hicolor.
 set -eu
 
 if [ "$(id -u)" -eq 0 ]; then
-    echo "Do not run as root; BunBunGo installs into the current user's ~/.local." >&2
+    echo "Do not run as root; BunbunGo installs into the current user's ~/.local." >&2
     exit 1
 fi
 
@@ -15,7 +15,7 @@ if [ -f "$HERE/files/bunbungo.py" ]; then
 elif [ -f "$HERE/bunbungo.py" ]; then
     SRC="$HERE"
 else
-    echo "ERROR: cannot find BunBunGo source files next to $0" >&2
+    echo "ERROR: cannot find BunbunGo source files next to $0" >&2
     exit 1
 fi
 
@@ -25,7 +25,7 @@ BIN_DIR="$HOME/.local/bin"
 APPS_DIR="$DATA_HOME/applications"
 ICON_DIR="$DATA_HOME/icons/hicolor"
 
-echo "==> Installing BunBunGo into $APP_DIR"
+echo "==> Installing BunbunGo into $APP_DIR"
 mkdir -p "$APP_DIR" "$BIN_DIR" "$APPS_DIR" "$ICON_DIR"
 
 for f in bunbungo.py bunbungo_import.py bunbungo_theme.py bunbungo_icons.py \
@@ -68,9 +68,9 @@ fi
 # XFCE desktop shortcut (optional, mirrors the old install script).
 DESK_DIR="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
 if [ -d "$DESK_DIR" ]; then
-    sed "s|^Exec=bunbungo |Exec=$BIN_DIR/bunbungo |" "$SRC/bunbungo.desktop" > "$DESK_DIR/BunBunGo.desktop"
-    chmod 755 "$DESK_DIR/BunBunGo.desktop"
-    gio set "$DESK_DIR/BunBunGo.desktop" metadata::trusted true >/dev/null 2>&1 || true
+    sed "s|^Exec=bunbungo |Exec=$BIN_DIR/bunbungo |" "$SRC/bunbungo.desktop" > "$DESK_DIR/BunbunGo.desktop"
+    chmod 755 "$DESK_DIR/BunbunGo.desktop"
+    gio set "$DESK_DIR/BunbunGo.desktop" metadata::trusted true >/dev/null 2>&1 || true
 fi
 
 echo "==> Done!"

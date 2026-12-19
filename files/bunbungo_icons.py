@@ -1,4 +1,4 @@
-"""Hand-drawn vector icons for BunBunGo (no SVG/image dependency).
+"""Hand-drawn vector icons for BunbunGo (no SVG/image dependency).
 
 Every icon is painted with QPainter in a 24x24 coordinate space, so icons stay
 crisp at any size and can follow the active theme color.
@@ -320,7 +320,7 @@ def paint_icon(p, name, rect, color, filled=False, stroke=1.8):
         _line(p, 3.8, 14.3, 2.4, 11.6)
         _line(p, 20.2, 14.3, 21.6, 11.6)
     elif name == "bunbungo":
-        # Bunny head with two long ears — the BunBunGo mascot.
+        # Bunny head with two long ears — the BunbunGo mascot.
         left_ear = QPainterPath()
         left_ear.moveTo(8.4, 10.1)
         left_ear.cubicTo(6.8, 8.4, 6.2, 3.6, 7.8, 2.6)

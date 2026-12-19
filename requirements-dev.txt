@@ -1,4 +1,4 @@
-# Development and CI dependencies for BunBunGo.
+# Development and CI dependencies for BunbunGo.
 # On a desktop system, installing the distribution's Qt 6 / PyQt6 packages
 # (see README.md) is usually preferable to pip. These pins make headless CI
 # and fresh virtual environments reproducible.

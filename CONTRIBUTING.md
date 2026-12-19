@@ -1,6 +1,6 @@
-# Contributing to BunBunGo
+# Contributing to BunbunGo
 
-Thanks for your interest in improving BunBunGo! Bug reports, design
+Thanks for your interest in improving BunbunGo! Bug reports, design
 discussions, documentation fixes, translations, packaging help and focused
 pull requests are all welcome.
 
@@ -12,7 +12,7 @@ By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
   behavior, OS and Qt/Python versions (`bunbungo --version`, `python3 --version`,
   Qt version from `Settings → About` or your package manager).
 - **Request features** by describing the problem and the smallest useful
-  solution. Keep BunBunGo's philosophy in mind: native Qt UI, low memory use,
+  solution. Keep BunbunGo's philosophy in mind: native Qt UI, low memory use,
   no telemetry and no cloud dependency.
 - **Improve docs** — the English README/architecture notes and the Persian
   manual `GUIDE.md` are both maintained in-tree. When you change user-facing
@@ -22,7 +22,7 @@ By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Development setup
 
-BunBunGo is pure Python 3 (3.10+) plus PyQt6 and Qt WebEngine. There is no
+BunbunGo is pure Python 3 (3.10+) plus PyQt6 and Qt WebEngine. There is no
 build step.
 
 **Void Linux:**

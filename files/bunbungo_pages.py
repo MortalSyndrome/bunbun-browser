@@ -1,4 +1,4 @@
-"""Native pages for BunBunGo: new tab, history, bookmarks, downloads and settings."""
+"""Native pages for BunbunGo: new tab, history, bookmarks, downloads and settings."""
 import datetime
 import os
 import subprocess
@@ -447,7 +447,7 @@ class NewTabPage(QWidget):
 
         root.addWidget(center, 0, Qt.AlignmentFlag.AlignHCenter)
         root.addStretch(1)
-        self.footer = QLabel("BunBunGo  ·  hop lightly across the web")
+        self.footer = QLabel("BunbunGo  ·  hop lightly across the web")
         self.footer.setObjectName("NewTabFooter")
         self.footer.setAlignment(Qt.AlignmentFlag.AlignCenter)
         root.addWidget(self.footer)
@@ -926,7 +926,7 @@ class DownloadsPage(ScrollPage):
 # ================================================================== settings
 class SettingsPage(ScrollPage):
     def __init__(self, browser, parent=None):
-        super().__init__(browser, "Settings", "Make BunBunGo feel like yours.", "settings")
+        super().__init__(browser, "Settings", "Make BunbunGo feel like yours.", "settings")
         self._sync = {}
         self.store.settingsChanged.connect(self._on_setting_changed)
         self._build()
@@ -958,7 +958,7 @@ class SettingsPage(ScrollPage):
         theme_sel = SelectButton([("light", "Light"), ("dark", "Dark"), ("auto", "Auto")], self.store.get("theme"), min_width=160)
         theme_sel.valueChanged.connect(lambda v: self.store.set("theme", v))
         self._sync["theme"] = lambda v: theme_sel.set_value(v)
-        row_theme = SettingRow("Theme", "Light is BunBunGo's pastel look; dark is easier on the eyes at night.", theme_sel)
+        row_theme = SettingRow("Theme", "Light is BunbunGo's pastel look; dark is easier on the eyes at night.", theme_sel)
 
         bbar = ToggleSwitch(bool(self.store.get("bookmarks_bar")))
         bbar.toggled.connect(lambda v: self.store.set("bookmarks_bar", bool(v)))
@@ -986,7 +986,7 @@ class SettingsPage(ScrollPage):
         restore = ToggleSwitch(bool(self.store.get("restore_session")))
         restore.toggled.connect(lambda v: self.store.set("restore_session", bool(v)))
         self._sync["restore_session"] = lambda v: restore.set_checked_silent(bool(v))
-        row_restore = SettingRow("Restore previous session", "Reopen the tabs you had open when BunBunGo last closed.", restore)
+        row_restore = SettingRow("Restore previous session", "Reopen the tabs you had open when BunbunGo last closed.", restore)
 
         self._section("Search & startup", [row_engine, row_restore])
 
@@ -1007,7 +1007,7 @@ class SettingsPage(ScrollPage):
         # ---- privacy
         clear_hist_btn = make_button("Clear history", "danger", "trash", "red")
         clear_hist_btn.clicked.connect(self._clear_history)
-        row_clear_hist = SettingRow("Browsing history", "Remove every page from BunBunGo's local history.", clear_hist_btn)
+        row_clear_hist = SettingRow("Browsing history", "Remove every page from BunbunGo's local history.", clear_hist_btn)
 
         clear_cookies_btn = make_button("Clear cookies & cache", "danger", "trash", "red")
         clear_cookies_btn.clicked.connect(self._clear_cookies)
@@ -1027,7 +1027,7 @@ class SettingsPage(ScrollPage):
 
         default_btn = make_button("Set as default", "soft", "check", "accent")
         default_btn.clicked.connect(self._set_default_browser)
-        row_default = SettingRow("Default browser", "Open links from other apps in BunBunGo.", default_btn)
+        row_default = SettingRow("Default browser", "Open links from other apps in BunbunGo.", default_btn)
 
         self._section("Privacy & data", [row_clear_hist, row_clear_cookies, row_import, row_default])
         self.body.addStretch(1)
@@ -1043,7 +1043,7 @@ class SettingsPage(ScrollPage):
         icon.setPixmap(asset_pixmap("icon.png", 84, dpr=2.0))
         icon.setStyleSheet("background: transparent;")
         lay.addWidget(icon, 0, Qt.AlignmentFlag.AlignHCenter)
-        title = QLabel("BunBunGo 2.0")
+        title = QLabel("BunbunGo 2.0")
         title.setObjectName("PageTitle")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         lay.addSpacing(4)
@@ -1063,7 +1063,7 @@ class SettingsPage(ScrollPage):
             chips.addWidget(chip)
         chips.addStretch(1)
         lay.addLayout(chips)
-        ver = QLabel(f"Version 2.0.0  ·  Qt {QT_VERSION_STR}  ·  PyQt {PYQT_VERSION_STR}")
+        ver = QLabel(f"Version 2.0.1  ·  Qt {QT_VERSION_STR}  ·  PyQt {PYQT_VERSION_STR}")
         ver.setObjectName("StatusText")
         ver.setAlignment(Qt.AlignmentFlag.AlignCenter)
         lay.addSpacing(4)
@@ -1119,11 +1119,11 @@ class SettingsPage(ScrollPage):
                 timeout=6,
             )
             if res.returncode == 0:
-                self.browser.toast("BunBunGo is now your default browser")
+                self.browser.toast("BunbunGo is now your default browser")
             else:
-                self.browser.toast("Could not set BunBunGo as the default browser")
+                self.browser.toast("Could not set BunbunGo as the default browser")
         except Exception:
-            self.browser.toast("Could not set BunBunGo as the default browser")
+            self.browser.toast("Could not set BunbunGo as the default browser")
 
 
 # ====================================================================== about
@@ -1132,8 +1132,8 @@ class AboutPage(ScrollPage):
         try:
             from bunbungo import APP_VERSION
         except Exception:
-            APP_VERSION = "2.0.0"
-        super().__init__(browser, "About BunBunGo", f"Version {APP_VERSION}  ·  hop lightly across the web", "heart", "pink_soft", "pink")
+            APP_VERSION = "2.0.1"
+        super().__init__(browser, "About BunbunGo", f"Version {APP_VERSION}  ·  hop lightly across the web", "heart", "pink_soft", "pink")
 
         card = QFrame()
         card.setObjectName("Card")
@@ -1146,7 +1146,7 @@ class AboutPage(ScrollPage):
         icon.setStyleSheet("background: transparent;")
         lay.addWidget(icon, 0, Qt.AlignmentFlag.AlignHCenter)
         lay.addSpacing(8)
-        title = QLabel("BunBunGo")
+        title = QLabel("BunbunGo")
         title.setObjectName("PageTitle")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         lay.addWidget(title)
@@ -1235,7 +1235,7 @@ class AboutPage(ScrollPage):
             self.body.addWidget(c)
             self.body.addSpacing(16)
 
-        section("Why BunBunGo", [
+        section("Why BunbunGo", [
             feature_row("bunbungo", "Native, hand-crafted interface", "Every button, icon and page is painted natively by Qt — no web-based UI, no bloat."),
             feature_row("sparkle", "Gentle on memory", "Background tabs are frozen, then released. Empty new tabs use no renderer process at all."),
             feature_row("private", "Private by design", "History, bookmarks and settings live only in your home folder. Nothing is uploaded."),
@@ -1257,7 +1257,7 @@ class AboutPage(ScrollPage):
             profile_dir = os.path.expanduser("~/.local/share/bunbungo/QtWebEngine/Default")
 
         section("Details", [
-            info_row("Version", f"BunBunGo {APP_VERSION}"),
+            info_row("Version", f"BunbunGo {APP_VERSION}"),
             info_row("Engine", f"Chromium {chrome}" if chrome else "Qt WebEngine"),
             info_row("Interface", f"Qt {QT_VERSION_STR}  ·  PyQt {PYQT_VERSION_STR}"),
             info_row("Profile folder", profile_dir),

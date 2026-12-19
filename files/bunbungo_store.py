@@ -1,4 +1,4 @@
-"""Persistent state for BunBunGo: settings, bookmarks, history, quick links, session."""
+"""Persistent state for BunbunGo: settings, bookmarks, history, quick links, session."""
 import json
 import os
 import re
@@ -46,7 +46,7 @@ MAX_HISTORY = 3000
 
 
 def _migrate_legacy_config(old_dir, new_dir):
-    """One-time copy of the old Feather config folder into BunBunGo's folder."""
+    """One-time copy of the old Feather config folder into BunbunGo's folder."""
     if os.path.exists(new_dir) or not os.path.isdir(old_dir):
         return
     try:
@@ -121,7 +121,7 @@ class Store(QObject):
             if k in DEFAULTS:
                 self._settings[k] = v
         if not had_settings and not loaded and _legacy_config_is_dark(self.dir):
-            # Continuity with BunBunGo 1.x: a dark custom background carries over.
+            # Continuity with BunbunGo 1.x: a dark custom background carries over.
             self._settings["theme"] = "dark"
         if self._settings.get("theme") not in ("light", "dark", "auto"):
             self._settings["theme"] = "light"

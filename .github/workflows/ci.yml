@@ -52,7 +52,7 @@ jobs:
 
       - name: CLI smoke check
         run: |
-          test "$(python files/bunbungo.py --version)" = "BunBunGo 2.0.0"
+          test "$(python files/bunbungo.py --version)" = "BunbunGo 2.0.1"
           python files/bunbungo.py --help >/dev/null
 
       - name: Unit and UI tests

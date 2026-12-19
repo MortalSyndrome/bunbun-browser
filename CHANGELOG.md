@@ -1,15 +1,26 @@
 # Changelog
 
-All notable changes to BunBunGo are documented here.
+All notable changes to BunbunGo are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-19
+
+### Changed
+
+- Renamed the project brand from BunBunGo to **BunbunGo** across the
+  application, CLI, desktop entry, installer, documentation and tests.
+- Renamed the repository to `bunbungo-browser`; release downloads and the
+  website now live under the new name (old links redirect).
+- Rebuilt the project website with a Material 3 design system and added an
+  English edition alongside the Persian site.
+
 ## [2.0.0] - 2026-12-18
 
-First public release under the BunBunGo name, continuing the earlier Feather
+First public release under the BunbunGo name, continuing the earlier Feather
 2.0 codebase.
 
 ### Added
@@ -51,7 +62,7 @@ First public release under the BunBunGo name, continuing the earlier Feather
 
 ### Changed
 
-- Renamed project and installed application from Feather to BunBunGo
+- Renamed project and installed application from Feather to BunbunGo
   (`bunbungo` command, `bunbungo://` internal URLs, `~/.config/bunbungo`
   default config folder).
 - One-time migration copies an existing legacy `~/.config/feather` folder
@@ -77,5 +88,6 @@ First public release under the BunBunGo name, continuing the earlier Feather
   `FEATHER_NO_SANDBOX`).
 - Added [SECURITY.md](SECURITY.md) with vulnerability reporting guidance.
 
-[Unreleased]: https://github.com/MortalSyndrome/bunbun-browser/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/MortalSyndrome/bunbun-browser/releases/tag/v2.0.0
+[Unreleased]: https://github.com/MortalSyndrome/bunbungo-browser/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/MortalSyndrome/bunbungo-browser/releases/tag/v2.0.1
+[2.0.0]: https://github.com/MortalSyndrome/bunbungo-browser/releases/tag/v2.0.0

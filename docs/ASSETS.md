@@ -1,6 +1,6 @@
 # Artwork and assets
 
-BunBunGo's mascot and icons are an important part of its identity.
+BunbunGo's mascot and icons are an important part of its identity.
 
 - `files/assets/icon.png` — master application icon (bunny hugging the Earth).
 - `files/assets/icon_256.png` — 256 px icon used in the app and About page.
@@ -8,7 +8,7 @@ BunBunGo's mascot and icons are an important part of its identity.
 - `files/icons/<size>x<size>/apps/bunbungo.png` — hicolor icon theme sizes
   (16, 24, 32, 48, 64, 128, 256 and 512 px) derived from the master icon.
 
-Unless otherwise noted, all artwork in this repository is part of BunBunGo and
+Unless otherwise noted, all artwork in this repository is part of BunbunGo and
 is distributed under the project's [MIT License](../LICENSE) together with the
 source code. When contributing new artwork or image assets, please only submit
 work you created or have the right to license under these terms, and mention
@@ -23,7 +23,7 @@ subset of these assets plus optimised copies for the web:
   single-page Persian landing page (RTL, dark/light themes, gallery, download
   and install instructions).
 - `docs/assets/img/` — web icons, the bunny mascot and the 1200×630 social
-  preview card `og-card.jpg` generated from BunBunGo artwork.
+  preview card `og-card.jpg` generated from BunbunGo artwork.
 - `docs/screenshots/*.webp` — web-optimised copies of the 1180×780 native
   screenshots.
 - `docs/assets/fonts/Vazirmatn-Variable.woff2` — the

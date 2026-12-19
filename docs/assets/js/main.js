@@ -1,4 +1,4 @@
-/* BunBunGo website interactions */
+/* BunbunGo website interactions */
 (function () {
   "use strict";
 
@@ -87,26 +87,26 @@
   var slides = [
     {
       src: "screenshots/newtab-light.webp",
-      alt: "صفحهٔ تب جدید BunBunGo در تم روشن",
+      alt: "صفحهٔ تب جدید BunbunGo در تم روشن",
       title: "تب جدید — تم روشن",
       caption: "صفحهٔ خانهٔ بومی با جستجو، میان‌برهای ویرایش‌پذیر و پس‌زمینهٔ پاستلی."
     },
     {
       src: "screenshots/newtab-dark.webp",
-      alt: "صفحهٔ تب جدید BunBunGo در تم تاریک",
+      alt: "صفحهٔ تب جدید BunbunGo در تم تاریک",
       title: "تب جدید — تم تاریک",
       caption: "همان صفحهٔ خانه در تم شبانهٔ آرام؛ رنگ‌ها زنده تغییر می‌کنند."
     },
     {
       src: "screenshots/settings-light.webp",
-      alt: "صفحهٔ تنظیمات بومی BunBunGo",
+      alt: "صفحهٔ تنظیمات بومی BunbunGo",
       title: "تنظیمات",
       caption: "جستجو، حریم خصوصی، حافظه، داده‌ها و ظاهر — همه بومی و آفلاین."
     },
     {
       src: "screenshots/about-light.webp",
-      alt: "صفحهٔ دربارهٔ BunBunGo",
-      title: "دربارهٔ BunBunGo",
+      alt: "صفحهٔ دربارهٔ BunbunGo",
+      title: "دربارهٔ BunbunGo",
       caption: "نسخه، جزئیات موتور نمایش و اطلاعات پروژه در یک صفحهٔ بومی."
     }
   ];
@@ -337,7 +337,7 @@
     } catch (e) {}
 
     if ("fetch" in window) {
-      fetch("https://api.github.com/repos/MortalSyndrome/bunbun-browser", { headers: { Accept: "application/vnd.github+json" } })
+      fetch("https://api.github.com/repos/MortalSyndrome/bunbungo-browser", { headers: { Accept: "application/vnd.github+json" } })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("github")); })
         .then(function (repo) {
           renderStars(repo.stargazers_count);

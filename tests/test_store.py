@@ -1,4 +1,4 @@
-"""Unit tests for BunBunGo's persistent store and URL helpers."""
+"""Unit tests for BunbunGo's persistent store and URL helpers."""
 import json
 import os
 import shutil

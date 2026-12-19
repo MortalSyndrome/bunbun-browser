@@ -1,5 +1,5 @@
 #!/bin/sh
-# BunBunGo launcher — works for project, per-user (~/.local) and system (/usr/share) installs.
+# BunbunGo launcher — works for project, per-user (~/.local) and system (/usr/share) installs.
 SELF="$0"
 if [ -L "$SELF" ]; then
     SELF="$(readlink -f "$SELF" 2>/dev/null || echo "$SELF")"

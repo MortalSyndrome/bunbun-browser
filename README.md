@@ -1,18 +1,18 @@
 <div align="center">
-  <img src="files/assets/icon_256.png" width="128" height="128" alt="BunBunGo icon">
-  <h1>BunBunGo</h1>
+  <img src="files/assets/icon_256.png" width="128" height="128" alt="BunbunGo icon">
+  <h1>BunbunGo</h1>
   <p><strong>Hop lightly across the web.</strong><br>
   A calm, modern, memory-conscious web browser for Linux.</p>
   <p>
-    <a href="https://github.com/MortalSyndrome/bunbun-browser/actions/workflows/ci.yml"><img src="https://github.com/MortalSyndrome/bunbun-browser/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
-    <a href="https://github.com/MortalSyndrome/bunbun-browser/releases"><img src="https://img.shields.io/github/v/release/MortalSyndrome/bunbun-browser?label=release" alt="Latest release"></a>
+    <a href="https://github.com/MortalSyndrome/bunbungo-browser/actions/workflows/ci.yml"><img src="https://github.com/MortalSyndrome/bunbungo-browser/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+    <a href="https://github.com/MortalSyndrome/bunbungo-browser/releases"><img src="https://img.shields.io/github/v/release/MortalSyndrome/bunbungo-browser?label=release" alt="Latest release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
     <img src="https://img.shields.io/badge/python-3.10%2B-3776AB.svg" alt="Python 3.10+">
     <img src="https://img.shields.io/badge/Qt-6-41CD52.svg" alt="Qt 6">
     <img src="https://img.shields.io/badge/platform-Linux-FCC624.svg" alt="Platform: Linux">
   </p>
   <p>
-    <a href="https://mortalsyndrome.github.io/bunbun-browser/">Website</a> ·
+    <a href="https://mortalsyndrome.github.io/bunbungo-browser/">Website</a> ·
     <a href="README.fa.md">فارسی</a> ·
     <a href="GUIDE.md">راهنمای جامع فارسی</a> ·
     <a href="docs/ARCHITECTURE.md">Architecture</a> ·
@@ -21,12 +21,12 @@
 </div>
 
 <p align="center">
-  <img src="docs/screenshots/newtab-light.png" width="820" alt="BunBunGo new tab page in light theme">
+  <img src="docs/screenshots/newtab-light.png" width="820" alt="BunbunGo new tab page in light theme">
 </p>
 
-## What is BunBunGo?
+## What is BunbunGo?
 
-**BunBunGo** is a native Linux desktop web browser written in Python with
+**BunbunGo** is a native Linux desktop web browser written in Python with
 PyQt6 and Qt WebEngine. It pairs a hand-crafted, pastel Qt Widgets interface
 with the modern web engine Linux already ships, so everyday sites work while
 the browser itself stays small, calm and gentle on RAM.
@@ -39,7 +39,7 @@ tabs creates no extra renderer processes.
 
 ### Is it Chromium?
 
-BunBunGo is **not** a Chromium fork and not an Electron app. Web pages are
+BunbunGo is **not** a Chromium fork and not an Electron app. Web pages are
 rendered by **Qt WebEngine**, which wraps the Chromium engine (Blink layout,
 V8 JavaScript, network stack, cookies and sandbox) supplied by your system's
 Qt 6 packages. The browser shell around it is original PyQt6 code.
@@ -49,7 +49,7 @@ security updates from your distribution's `qt6-webengine` package, without a
 bundled Chromium binary, extension store, account system, sync or telemetry.
 Qt WebEngine security fixes depend on updating that system package.
 
-## Why BunBunGo?
+## Why BunbunGo?
 
 | | |
 | --- | --- |
@@ -65,7 +65,7 @@ Qt WebEngine security fixes depend on updating that system package.
 | Light theme | Dark theme |
 | :---: | :---: |
 | ![New tab — light](docs/screenshots/newtab-light.png) | ![New tab — dark](docs/screenshots/newtab-dark.png) |
-| **Settings** | **About BunBunGo** |
+| **Settings** | **About BunbunGo** |
 | ![Settings page](docs/screenshots/settings-light.png) | ![About page](docs/screenshots/about-light.png) |
 
 All screenshots are captured from the native UI at 1180×780.
@@ -135,14 +135,14 @@ All screenshots are captured from the native UI at 1180×780.
     ```
 - `cryptography` is used only when importing cookies from Brave/Chromium.
 
-BunBunGo is developed and tested on Linux/X11 (including XFCE without a
+BunbunGo is developed and tested on Linux/X11 (including XFCE without a
 compositing manager). HiDPI and dark/light palettes are supported.
 
 ### Run from source
 
 ```sh
-git clone https://github.com/MortalSyndrome/bunbun-browser.git
-cd bunbun-browser
+git clone https://github.com/MortalSyndrome/bunbungo-browser.git
+cd bunbungo-browser
 python3 files/bunbungo.py
 ```
 
@@ -157,7 +157,7 @@ The installer copies the eight Python modules and assets to
 `$XDG_DATA_HOME/bunbungo` (default `~/.local/share/bunbungo`), installs the
 launcher to `~/.local/bin/bunbungo`, icons into
 `$XDG_DATA_HOME/icons/hicolor/<size>/apps/bunbungo.png`, the desktop entry to
-`$XDG_DATA_HOME/applications/bunbungo.desktop`, and a `BunBunGo.desktop`
+`$XDG_DATA_HOME/applications/bunbungo.desktop`, and a `BunbunGo.desktop`
 shortcut on your desktop when available. It compiles bytecode and refreshes
 desktop/icon caches. It refuses to run as root.
 
@@ -192,13 +192,13 @@ priority when `~/.local/bin` precedes `/usr/bin` in `PATH`.
 | --- | --- |
 | `-p`, `--private`, `--private-window`, `--incognito` | Open a private window. |
 | `-n`, `--new-window` | Open a new normal window (or forward to the running instance). |
-| `-v`, `--version` | Print `BunBunGo 2.0.0` and exit. |
+| `-v`, `--version` | Print `BunbunGo 2.0.1` and exit. |
 | `-h`, `--help` | Show usage and common shortcuts. |
 | `--` | Stop option parsing; remaining arguments are URLs/files. |
 | `BUNBUNGO_GPU=1` | Use hardware rendering instead of `--disable-gpu` (legacy `FEATHER_GPU` accepted). |
 | `BUNBUNGO_NO_SANDBOX=1` | Add `--no-sandbox`; only for tests/containers without user namespaces (legacy `FEATHER_NO_SANDBOX` accepted). |
 | `BUNBUNGO_CONFIG_DIR=/path` | Override `~/.config/bunbungo` (legacy `FEATHER_CONFIG_DIR` accepted). |
-| `QTWEBENGINE_CHROMIUM_FLAGS` | Preserved and appended with BunBunGo's memory-saving flags. |
+| `QTWEBENGINE_CHROMIUM_FLAGS` | Preserved and appended with BunbunGo's memory-saving flags. |
 
 ## Keyboard shortcuts
 
@@ -221,7 +221,7 @@ priority when `~/.local/bin` precedes `/usr/bin` in `PATH`.
 | `Ctrl+Tab` / `Ctrl+Shift+Tab` | Next / previous tab |
 | `Ctrl+1` … `Ctrl+8` | Select tab by position |
 | `Ctrl+9` | Select last tab |
-| `Ctrl+Q` | Quit BunBunGo |
+| `Ctrl+Q` | Quit BunbunGo |
 | `Esc` | Close find bar / exit full screen / stop loading |
 
 Mouse: middle-click closes a tab, wheel over the tab bar cycles tabs,
@@ -230,7 +230,7 @@ and drag & drop of URLs/files/text onto the window opens them.
 
 ## Privacy and local data
 
-BunBunGo has no server, user account, telemetry, sync or background updater.
+BunbunGo has no server, user account, telemetry, sync or background updater.
 Only the sites you visit and the search engine you choose receive network
 requests through Qt WebEngine.
 
@@ -307,7 +307,7 @@ and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License and artwork
 
-BunBunGo is released under the [MIT License](LICENSE).
+BunbunGo is released under the [MIT License](LICENSE).
 
 The mascot icon and related artwork in `files/assets` and `files/icons` are
 distributed with the project under the same MIT license; see

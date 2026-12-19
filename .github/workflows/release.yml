@@ -43,6 +43,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/SHA256SUMS \
-            --title "BunBunGo $GITHUB_REF_NAME" \
+            --title "BunbunGo $GITHUB_REF_NAME" \
             --generate-notes \
             --verify-tag
