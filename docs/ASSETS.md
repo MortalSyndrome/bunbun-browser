@@ -16,18 +16,34 @@ the source in your pull request.
 
 ## Website assets
 
-The Persian project website (published with GitHub Pages from `docs/`) uses a
-subset of these assets plus optimised copies for the web:
+The bilingual project website (published with GitHub Pages from `docs/`) is a
+hand-built Material 3 landing page with a Persian RTL edition at `/` and an
+English LTR edition at `/en/`:
 
-- `docs/index.html`, `docs/assets/css/` and `docs/assets/js/main.js` — the
-  single-page Persian landing page (RTL, dark/light themes, gallery, download
-  and install instructions).
-- `docs/assets/img/` — web icons, the bunny mascot and the 1200×630 social
-  preview card `og-card.jpg` generated from BunbunGo artwork.
+- `docs/index.html` and `docs/en/index.html` — the two generated landing pages
+  (theme switching, navigation drawer, screenshot gallery with lightbox,
+  download cards, install tabs, FAQ and copy buttons).
+- `docs/assets/css/m3.css` — shared Material 3 stylesheet (design tokens,
+  components, light/dark palettes, RTL and responsive rules).
+- `docs/assets/js/main.js` — shared progressive-enhancement script.
+- `docs/assets/img/` — web app icons (`favicon.ico`, `icon-64.png`,
+  `apple-touch-icon.png`) and the two 1200×630 social preview cards
+  `og-fa.jpg` and `og-en.jpg`, rendered from BunbunGo artwork and the
+  new-tab screenshot.
 - `docs/screenshots/*.webp` — web-optimised copies of the 1180×780 native
-  screenshots.
+  screenshots (lossless PNG originals sit alongside the WebP files).
 - `docs/assets/fonts/Vazirmatn-Variable.woff2` — the
   [Vazirmatn](https://github.com/rastikerdar/vazirmatn) variable font by
-  Saber Rastikerdar. It is **not** covered by the MIT License; it is
-  distributed under the SIL Open Font License 1.1, included alongside the font
-  in `docs/assets/fonts/OFL.txt`.
+  Saber Rastikerdar, self-hosted for the Persian edition. It is **not** covered
+  by the MIT License; it is distributed under the SIL Open Font License 1.1,
+  included alongside the font in `docs/assets/fonts/OFL.txt`.
+- `docs/assets/fonts/Roboto-Variable.woff2` — the
+  [Roboto](https://fonts.google.com/specimen/Roboto) variable font by Google,
+  self-hosted for the English edition. It is **not** covered by the MIT
+  License; it is distributed under the Apache License 2.0, included alongside
+  the font in `docs/assets/fonts/Roboto-LICENSE.txt`.
+- `docs/assets/icons/` — the subset of
+  [Material Symbols](https://fonts.google.com/icons) (Google) inlined as an SVG
+  sprite in the pages. The icons are **not** covered by the MIT License; they
+  are distributed under the Apache License 2.0, included in
+  `docs/assets/icons/LICENSE.txt`.

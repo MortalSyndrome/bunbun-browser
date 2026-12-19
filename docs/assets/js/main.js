@@ -1,276 +1,407 @@
-/* BunbunGo website interactions */
+/* BunbunGo · Material 3 website interactions */
 (function () {
   "use strict";
 
   var root = document.documentElement;
+  var lang = root.lang || "fa";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var faNum = function (n) { return Number(n).toLocaleString("fa-IR", { useGrouping: false }); };
+  var THEME_KEY = "bunbungo-m3-theme";
 
-  /* ---------- Theme ---------- */
-  var themeBtn = document.querySelector(".theme-toggle");
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-
-  function applyTheme(theme, persist) {
-    root.dataset.theme = theme;
-    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#f6f4fc" : "#0a0812");
-    if (themeBtn) {
-      var label = theme === "dark" ? "تغییر به تم روشن" : "تغییر به تم تاریک";
-      themeBtn.setAttribute("aria-label", label);
-      themeBtn.setAttribute("title", label);
-    }
-    if (persist) {
-      try { localStorage.setItem("bunbungo-theme", theme); } catch (e) {}
-    }
+  function $(selector, ctx) { return (ctx || document).querySelector(selector); }
+  function $all(selector, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(selector)); }
+  function fmtNum(n) {
+    try {
+      if (lang.indexOf("fa") === 0) return Number(n).toLocaleString("fa-IR", { useGrouping: false });
+    } catch (e) {}
+    return String(n);
   }
 
-  applyTheme(root.dataset.theme === "light" ? "light" : "dark", false);
+  /* ============================================================
+     Theme: system / light / dark
+     ============================================================ */
+  var themeMeta = $('meta[name="theme-color"]');
+  var themeBtn = document.getElementById("theme-btn");
+  var themeIconUse = document.getElementById("theme-icon-use");
+  var themeMenu = document.getElementById("theme-menu");
+  var themeItems = $all('[role="menuitemradio"]', themeMenu || document);
+  var systemQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  var themePref = "system";
 
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === "light" || savedTheme === "dark" || savedTheme === "system") themePref = savedTheme;
+  } catch (e) {}
+
+  function resolvedTheme() {
+    if (themePref === "light" || themePref === "dark") return themePref;
+    return systemQuery && systemQuery.matches ? "dark" : "light";
+  }
+
+  function applyTheme() {
+    var resolved = resolvedTheme();
+    root.dataset.theme = resolved;
+    if (themeMeta) themeMeta.setAttribute("content", resolved === "dark" ? "#141218" : "#fffbff");
+    if (themeIconUse) {
+      var icon = themePref === "light" ? "light_mode" : themePref === "dark" ? "dark_mode" : "brightness_auto";
+      themeIconUse.setAttribute("href", "#i-" + icon);
+    }
+    themeItems.forEach(function (item) {
+      var on = item.dataset.themeValue === themePref;
+      item.setAttribute("aria-checked", on ? "true" : "false");
+      item.tabIndex = on ? 0 : -1;
     });
   }
 
-  /* ---------- Header & mobile nav ---------- */
-  var header = document.querySelector(".site-header");
-  var nav = document.getElementById("main-nav");
-  var navToggle = document.querySelector(".nav-toggle");
-
-  function onScroll() {
-    if (header) header.classList.toggle("scrolled", window.scrollY > 12);
-  }
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  function setNav(open) {
-    if (!nav || !navToggle) return;
-    nav.classList.toggle("open", open);
-    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    navToggle.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو");
+  function setThemePref(pref) {
+    themePref = pref;
+    try { localStorage.setItem(THEME_KEY, pref); } catch (e) {}
+    applyTheme();
   }
 
-  if (nav && navToggle) {
-    navToggle.addEventListener("click", function (e) {
+  applyTheme();
+
+  if (systemQuery) {
+    var onSystemChange = function () { if (themePref === "system") applyTheme(); };
+    if (typeof systemQuery.addEventListener === "function") systemQuery.addEventListener("change", onSystemChange);
+    else if (typeof systemQuery.addListener === "function") systemQuery.addListener(onSystemChange);
+  }
+
+  /* Theme menu */
+  function menuItems() { return themeItems; }
+
+  function openThemeMenu(focusTarget) {
+    if (!themeMenu || !themeBtn) return;
+    themeMenu.hidden = false;
+    themeBtn.setAttribute("aria-expanded", "true");
+    var target = focusTarget || themeItems.filter(function (i) { return i.getAttribute("aria-checked") === "true"; })[0] || themeItems[0];
+    if (target) target.focus();
+  }
+
+  function closeThemeMenu(returnFocus) {
+    if (!themeMenu || !themeBtn || themeMenu.hidden) return;
+    themeMenu.hidden = true;
+    themeBtn.setAttribute("aria-expanded", "false");
+    if (returnFocus) themeBtn.focus();
+  }
+
+  if (themeBtn && themeMenu) {
+    themeBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      setNav(!nav.classList.contains("open"));
+      if (themeMenu.hidden) openThemeMenu();
+      else closeThemeMenu(false);
     });
-    nav.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () { setNav(false); });
+
+    themeItems.forEach(function (item, index) {
+      item.addEventListener("click", function () {
+        setThemePref(item.dataset.themeValue);
+        closeThemeMenu(true);
+      });
+      item.addEventListener("keydown", function (e) {
+        var items = menuItems();
+        var i = items.indexOf(item);
+        var next = null;
+        if (e.key === "ArrowDown") next = items[(i + 1) % items.length];
+        else if (e.key === "ArrowUp") next = items[(i - 1 + items.length) % items.length];
+        else if (e.key === "Home") next = items[0];
+        else if (e.key === "End") next = items[items.length - 1];
+        else if (e.key === "Escape") { e.preventDefault(); closeThemeMenu(true); return; }
+        else if (e.key === "Tab") { closeThemeMenu(false); return; }
+        if (next) { e.preventDefault(); next.focus(); }
+      });
     });
+
     document.addEventListener("click", function (e) {
-      if (nav.classList.contains("open") && !nav.contains(e.target) && e.target !== navToggle && !navToggle.contains(e.target)) {
-        setNav(false);
+      if (!themeMenu.hidden && !themeMenu.contains(e.target) && e.target !== themeBtn && !themeBtn.contains(e.target)) {
+        closeThemeMenu(false);
       }
     });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setNav(false);
+  }
+
+  /* ============================================================
+     Top app bar elevation, FAB, scroll spy
+     ============================================================ */
+  var topbar = $(".topbar");
+  var fab = document.getElementById("fab-top");
+  var ticking = false;
+
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (topbar) topbar.classList.toggle("scrolled", y > 8);
+    if (fab) fab.classList.toggle("show", y > 640);
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  onScroll();
+
+  if (fab) {
+    fab.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      var brand = $(".topbar .brand");
+      if (brand) brand.focus({ preventScroll: true });
     });
   }
 
-  /* ---------- Reveal on scroll ---------- */
-  var revealEls = document.querySelectorAll("[data-reveal]");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
-  } else {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  /* Scroll spy */
+  var spyLinks = $all("[data-spy]");
+  var spySections = [];
+  spyLinks.forEach(function (link) {
+    var id = link.dataset.spy;
+    var section = document.getElementById(id);
+    if (section && spySections.indexOf(section) === -1) spySections.push(section);
+  });
+
+  function setActiveSpy(id) {
+    spyLinks.forEach(function (link) {
+      if (link.dataset.spy === id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
   }
 
-  /* ---------- Screenshot gallery ---------- */
-  var slides = [
-    {
-      src: "screenshots/newtab-light.webp",
-      alt: "صفحهٔ تب جدید BunbunGo در تم روشن",
-      title: "تب جدید — تم روشن",
-      caption: "صفحهٔ خانهٔ بومی با جستجو، میان‌برهای ویرایش‌پذیر و پس‌زمینهٔ پاستلی."
-    },
-    {
-      src: "screenshots/newtab-dark.webp",
-      alt: "صفحهٔ تب جدید BunbunGo در تم تاریک",
-      title: "تب جدید — تم تاریک",
-      caption: "همان صفحهٔ خانه در تم شبانهٔ آرام؛ رنگ‌ها زنده تغییر می‌کنند."
-    },
-    {
-      src: "screenshots/settings-light.webp",
-      alt: "صفحهٔ تنظیمات بومی BunbunGo",
-      title: "تنظیمات",
-      caption: "جستجو، حریم خصوصی، حافظه، داده‌ها و ظاهر — همه بومی و آفلاین."
-    },
-    {
-      src: "screenshots/about-light.webp",
-      alt: "صفحهٔ دربارهٔ BunbunGo",
-      title: "دربارهٔ BunbunGo",
-      caption: "نسخه، جزئیات موتور نمایش و اطلاعات پروژه در یک صفحهٔ بومی."
-    }
-  ];
+  if ("IntersectionObserver" in window && spySections.length) {
+    var spyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActiveSpy(entry.target.id);
+      });
+    }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
+    spySections.forEach(function (s) { spyObserver.observe(s); });
+  }
 
-  var galleryStage = document.getElementById("gallery-stage");
-  var galleryImg = document.getElementById("gallery-image");
+  /* ============================================================
+     Navigation drawer (modal dialog)
+     ============================================================ */
+  var drawer = document.getElementById("nav-drawer");
+  var drawerOpener = null;
+
+  $all("[data-drawer-open]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!drawer) return;
+      drawerOpener = btn;
+      if (typeof drawer.showModal === "function") drawer.showModal();
+      else drawer.setAttribute("open", "");
+      var closeBtn = $("[data-drawer-close]", drawer);
+      if (closeBtn) closeBtn.focus();
+    });
+  });
+
+  if (drawer) {
+    $all("[data-drawer-close]", drawer).forEach(function (btn) {
+      btn.addEventListener("click", function () { drawer.close(); });
+    });
+    $all("a", drawer).forEach(function (a) {
+      a.addEventListener("click", function () { drawer.close(); });
+    });
+    drawer.addEventListener("click", function (e) {
+      if (e.target === drawer) drawer.close();
+    });
+    drawer.addEventListener("close", function () {
+      if (drawerOpener && typeof drawerOpener.focus === "function") drawerOpener.focus();
+      drawerOpener = null;
+    });
+  }
+
+  /* ============================================================
+     Tabs (gallery + install)
+     ============================================================ */
+  function activateTab(list, tab) {
+    var tabs = $all('[role="tab"]', list);
+    var isGallery = list.dataset.tabs === "gallery";
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      var panelId = t.getAttribute("aria-controls");
+      if (panelId) {
+        var panel = document.getElementById(panelId);
+        if (panel) {
+          if (isGallery) {
+            panel.hidden = false;
+            if (on) panel.setAttribute("aria-labelledby", t.id);
+          } else {
+            panel.hidden = !on;
+          }
+        }
+      }
+    });
+  }
+
+  /* Jump links that open a specific install tab before scrolling */
+  $all("[data-jump-tab]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var panel = document.getElementById(link.dataset.jumpTab);
+      if (!panel) return;
+      var scope = panel.closest("[data-tabs]") || panel.parentElement;
+      var tab = scope ? scope.querySelector('[aria-controls="' + link.dataset.jumpTab + '"]') : null;
+      if (tab) tab.click();
+    });
+  });
+
+  $all("[data-tabs]").forEach(function (list) {
+    var tabs = $all('[role="tab"]', list);
+    var isRtl = (list.closest("[dir]") ? list.closest("[dir]").getAttribute("dir") : root.dir) === "rtl";
+    tabs.forEach(function (tab, index) {
+      tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
+      tab.addEventListener("click", function () {
+        activateTab(list, tab);
+        if (typeof list._onTab === "function") list._onTab(tab, index);
+      });
+      tab.addEventListener("keydown", function (e) {
+        var nextIndex = null;
+        if (e.key === "ArrowRight") nextIndex = isRtl ? index - 1 : index + 1;
+        else if (e.key === "ArrowLeft") nextIndex = isRtl ? index + 1 : index - 1;
+        else if (e.key === "Home") nextIndex = 0;
+        else if (e.key === "End") nextIndex = tabs.length - 1;
+        if (nextIndex === null) return;
+        e.preventDefault();
+        var next = tabs[(nextIndex + tabs.length) % tabs.length];
+        activateTab(list, next);
+        next.focus();
+        if (typeof list._onTab === "function") list._onTab(next, tabs.indexOf(next));
+      });
+    });
+  });
+
+  /* ============================================================
+     Screenshot gallery + lightbox dialog
+     ============================================================ */
+  var galleryList = document.querySelector('[data-tabs="gallery"]');
+  var galleryTabs = $all("[data-gallery-tab]");
+  var galleryImg = document.getElementById("gallery-img");
   var galleryTitle = document.getElementById("gallery-title");
   var galleryDesc = document.getElementById("gallery-desc");
-  var galleryTabs = Array.prototype.slice.call(document.querySelectorAll("[data-gallery-tab]"));
-  var galleryThumbs = Array.prototype.slice.call(document.querySelectorAll("[data-gallery-thumb]"));
-  var currentSlide = 0;
-  var switchTimer = null;
-
-  function markGallery(index) {
-    galleryTabs.forEach(function (t) {
-      var on = Number(t.dataset.galleryTab) === index;
-      t.classList.toggle("active", on);
-      t.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    galleryThumbs.forEach(function (t) {
-      var on = Number(t.dataset.galleryThumb) === index;
-      t.classList.toggle("active", on);
-      t.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  }
-
-  function setSlide(index, instant) {
-    currentSlide = (index + slides.length) % slides.length;
-    var slide = slides[currentSlide];
-    markGallery(currentSlide);
-    if (galleryTitle) galleryTitle.textContent = slide.title;
-    if (galleryDesc) galleryDesc.textContent = slide.caption;
-    if (!galleryImg || !galleryStage) return;
-
-    var apply = function () {
-      galleryImg.src = slide.src;
-      galleryImg.alt = slide.alt;
-      if (lightboxOpen) updateLightbox();
-    };
-
-    if (instant || reduceMotion) {
-      apply();
-      return;
-    }
-    galleryStage.classList.add("switching");
-    clearTimeout(switchTimer);
-    switchTimer = setTimeout(function () {
-      apply();
-      galleryStage.classList.remove("switching");
-    }, 170);
-  }
-
-  galleryTabs.forEach(function (tab) {
-    tab.addEventListener("click", function () { setSlide(Number(tab.dataset.galleryTab)); });
-  });
-  galleryThumbs.forEach(function (thumb) {
-    thumb.addEventListener("click", function () { setSlide(Number(thumb.dataset.galleryThumb)); });
-  });
-
-  /* Preload every screenshot so switching and the lightbox feel immediate */
-  slides.forEach(function (s, i) {
-    if (i > 0) { var im = new Image(); im.src = s.src; }
-  });
-
-  /* ---------- Lightbox ---------- */
+  var galleryStage = document.getElementById("gallery-stage");
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightbox-img");
-  var lightboxCounter = document.getElementById("lightbox-counter");
-  var lightboxClose = document.querySelector(".lightbox-close");
-  var lightboxPrev = document.querySelector(".lightbox-nav.prev");
-  var lightboxNext = document.querySelector(".lightbox-nav.next");
-  var lightboxOpen = false;
-  var lastFocused = null;
+  var lightboxTitle = document.getElementById("lightbox-title");
+  var lightboxCount = document.getElementById("lightbox-count");
+  var lightboxClose = $("[data-lightbox-close]", lightbox || document);
+  var lightboxPrev = $("[data-lightbox-prev]", lightbox || document);
+  var lightboxNext = $("[data-lightbox-next]", lightbox || document);
+  var slides = [];
+  var currentSlide = 0;
 
-  function updateLightbox() {
+  function slideFromTab(tab) {
+    return {
+      tab: tab,
+      src: tab.dataset.src,
+      title: tab.dataset.title || "",
+      caption: tab.dataset.caption || "",
+      alt: tab.dataset.alt || tab.dataset.title || ""
+    };
+  }
+
+  if (galleryTabs.length) {
+    slides = galleryTabs.map(slideFromTab);
+  }
+
+  function renderLightbox() {
+    if (!lightbox || !slides.length) return;
     var slide = slides[currentSlide];
     if (lightboxImg) {
       lightboxImg.src = slide.src;
       lightboxImg.alt = slide.alt;
     }
-    if (lightboxCounter) lightboxCounter.textContent = faNum(currentSlide + 1) + " از " + faNum(slides.length);
+    if (lightboxTitle) lightboxTitle.textContent = slide.title;
+    if (lightboxCount) {
+      var tpl = lightbox.dataset.counterTemplate || "{n} / {total}";
+      lightboxCount.textContent = tpl.replace("{n}", fmtNum(currentSlide + 1)).replace("{total}", fmtNum(slides.length));
+    }
+  }
+
+  function showSlide(index, updateFocus) {
+    if (!slides.length) return;
+    currentSlide = (index + slides.length) % slides.length;
+    var slide = slides[currentSlide];
+    if (galleryImg) {
+      galleryImg.src = slide.src;
+      galleryImg.alt = slide.alt;
+    }
+    if (galleryTitle) galleryTitle.textContent = slide.title;
+    if (galleryDesc) galleryDesc.textContent = slide.caption;
+    slides.forEach(function (s, i) {
+      var on = i === currentSlide;
+      s.tab.setAttribute("aria-selected", on ? "true" : "false");
+      s.tab.tabIndex = on ? 0 : -1;
+    });
+    var galleryPanel = document.getElementById("gallery-panel");
+    if (galleryPanel) galleryPanel.setAttribute("aria-labelledby", slide.tab.id);
+    if (lightbox && lightbox.open) renderLightbox();
+    if (updateFocus && galleryList) {
+      var activeTab = slides[currentSlide].tab;
+      // Keep keyboard focus on the tab only when the user is navigating tabs.
+      if (document.activeElement && document.activeElement.getAttribute("role") === "tab") activeTab.focus();
+    }
+  }
+
+  if (galleryList) {
+    galleryList._onTab = function (tab, index) { showSlide(index, false); };
+    showSlide(0, false);
+    // Preload gallery images for instant switching
+    slides.forEach(function (s, i) {
+      if (i === 0) return;
+      var im = new Image();
+      im.src = s.src;
+    });
   }
 
   function openLightbox() {
-    if (!lightbox) return;
-    lightboxOpen = true;
-    lastFocused = (document.activeElement && document.activeElement !== document.body)
-      ? document.activeElement
-      : galleryStage;
-    updateLightbox();
-    lightbox.classList.add("open");
-    lightbox.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    if (!lightbox || !slides.length) return;
+    renderLightbox();
+    if (typeof lightbox.showModal === "function") lightbox.showModal();
+    else lightbox.setAttribute("open", "");
     if (lightboxClose) lightboxClose.focus();
-  }
-
-  function closeLightbox() {
-    if (!lightbox || !lightboxOpen) return;
-    lightboxOpen = false;
-    lightbox.classList.remove("open");
-    lightbox.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
   }
 
   if (galleryStage) {
     galleryStage.addEventListener("click", openLightbox);
-    galleryStage.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openLightbox();
-      }
-    });
   }
 
   if (lightbox) {
-    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-    if (lightboxPrev) lightboxPrev.addEventListener("click", function () { setSlide(currentSlide - 1, true); });
-    if (lightboxNext) lightboxNext.addEventListener("click", function () { setSlide(currentSlide + 1, true); });
+    if (lightboxClose) lightboxClose.addEventListener("click", function () {
+      if (typeof lightbox.close === "function") lightbox.close(); else lightbox.removeAttribute("open");
+    });
+    if (lightboxPrev) lightboxPrev.addEventListener("click", function () { showSlide(currentSlide - 1, false); });
+    if (lightboxNext) lightboxNext.addEventListener("click", function () { showSlide(currentSlide + 1, false); });
     lightbox.addEventListener("click", function (e) {
-      if (e.target === lightbox) closeLightbox();
+      if (e.target === lightbox) lightbox.close();
     });
-    document.addEventListener("keydown", function (e) {
-      if (!lightboxOpen) return;
-      if (e.key === "Escape") { closeLightbox(); return; }
-      /* RTL gallery: moving left goes to the next slide (higher index) */
-      if (e.key === "ArrowLeft") { setSlide(currentSlide + 1, true); return; }
-      if (e.key === "ArrowRight") { setSlide(currentSlide - 1, true); return; }
-      if (e.key === "Tab") {
-        var focusables = [lightboxClose, lightboxPrev, lightboxNext].filter(Boolean);
-        var idx = focusables.indexOf(document.activeElement);
-        if (idx === -1) { e.preventDefault(); focusables[0].focus(); return; }
-        var dir = e.shiftKey ? -1 : 1;
-        e.preventDefault();
-        focusables[(idx + dir + focusables.length) % focusables.length].focus();
-      }
+    lightbox.addEventListener("keydown", function (e) {
+      var isRtl = (lightbox.closest("[dir]") ? lightbox.closest("[dir]").getAttribute("dir") : root.dir) === "rtl";
+      if (e.key === "ArrowRight") { e.preventDefault(); showSlide(currentSlide + (isRtl ? -1 : 1), false); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); showSlide(currentSlide + (isRtl ? 1 : -1), false); }
+    });
+    lightbox.addEventListener("close", function () {
+      if (galleryStage && typeof galleryStage.focus === "function") galleryStage.focus();
     });
   }
 
-  /* ---------- Install tabs ---------- */
-  var installTabs = Array.prototype.slice.call(document.querySelectorAll("[data-install-tab]"));
-  var installPanels = Array.prototype.slice.call(document.querySelectorAll("[data-install-panel]"));
+  /* ============================================================
+     Copy buttons + snackbar
+     ============================================================ */
+  var snackbar = document.getElementById("snackbar");
+  var snackTimer = null;
+  var copiedLabel = root.dataset.copiedLabel || "Copied";
+  var copyFailedLabel = root.dataset.copyFailedLabel || "Copy failed";
 
-  function activateInstall(name) {
-    installTabs.forEach(function (t) {
-      var on = t.dataset.installTab === name;
-      t.classList.toggle("active", on);
-      t.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    installPanels.forEach(function (p) {
-      p.classList.toggle("active", p.dataset.installPanel === name);
-    });
+  function showSnackbar(message) {
+    if (!snackbar) return;
+    snackbar.textContent = message;
+    snackbar.classList.add("show");
+    window.clearTimeout(snackTimer);
+    snackTimer = window.setTimeout(function () { snackbar.classList.remove("show"); }, 2400);
   }
 
-  installTabs.forEach(function (tab) {
-    tab.addEventListener("click", function () { activateInstall(tab.dataset.installTab); });
-  });
-
-  /* ---------- Copy buttons ---------- */
   function legacyCopy(text) {
     var ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
+    ta.style.top = "0";
     ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
@@ -287,68 +418,28 @@
     return legacyCopy(text);
   }
 
-  document.querySelectorAll(".copy-btn").forEach(function (btn) {
-    var original = btn.innerHTML;
+  $all(".copy-btn").forEach(function (btn) {
     var resetTimer = null;
     btn.addEventListener("click", function () {
-      var target = btn.closest(".code-block");
-      var code = target ? target.querySelector("code") : null;
+      var container = btn.closest(".code-block") || btn.closest(".checksum-row") || document;
+      var target = btn.dataset.copyTarget ? document.querySelector(btn.dataset.copyTarget) : null;
+      var code = target || container.querySelector("code");
       if (!code) return;
-      copyText(code.innerText).then(function () {
+      copyText(code.textContent.trim()).then(function () {
         btn.classList.add("copied");
-        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>کپی شد</span>';
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(function () {
+        var label = btn.dataset.label || "Copy";
+        btn.setAttribute("aria-label", copiedLabel);
+        btn.setAttribute("title", copiedLabel);
+        showSnackbar(btn.dataset.snackbar || copiedLabel);
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(function () {
           btn.classList.remove("copied");
-          btn.innerHTML = original;
-        }, 1900);
+          btn.setAttribute("aria-label", label);
+          btn.setAttribute("title", label);
+        }, 1800);
       }).catch(function () {
-        btn.classList.add("copied");
-        btn.innerHTML = '<span>کپی نشد</span>';
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(function () {
-          btn.classList.remove("copied");
-          btn.innerHTML = original;
-        }, 1900);
+        showSnackbar(copyFailedLabel);
       });
     });
   });
-
-  /* ---------- GitHub star count (optional, cached) ---------- */
-  var starChip = document.getElementById("star-count");
-
-  if (starChip) {
-    var renderStars = function (count) {
-      if (typeof count !== "number" || !isFinite(count)) return;
-      if (count < 1) {
-        starChip.hidden = true;
-        return;
-      }
-      var compact = count >= 1000
-        ? (count / 1000).toFixed(1).replace(/\.0$/, "") + "k"
-        : String(count);
-      starChip.textContent = "★ " + compact;
-      starChip.hidden = false;
-    };
-
-    try {
-      var cached = sessionStorage.getItem("bunbungo-stars");
-      if (cached) renderStars(JSON.parse(cached).count);
-    } catch (e) {}
-
-    if ("fetch" in window) {
-      fetch("https://api.github.com/repos/MortalSyndrome/bunbungo-browser", { headers: { Accept: "application/vnd.github+json" } })
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("github")); })
-        .then(function (repo) {
-          renderStars(repo.stargazers_count);
-          try { sessionStorage.setItem("bunbungo-stars", JSON.stringify({ count: repo.stargazers_count })); } catch (e) {}
-        })
-        .catch(function () {});
-    }
-  }
-
-  /* Set the initial gallery state */
-  if (galleryImg && slides.length) {
-    setSlide(0, true);
-  }
 })();
